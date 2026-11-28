@@ -1,14 +1,20 @@
 return {
   {
-    "brianhuster/live-preview.nvim",
-    dependencies = {
-      "folke/snacks.nvim",
+    "sammaji/markdown-preview.nvim",
+    cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
+    ft = { "markdown" },
+    opts = {
+      browser = { "sh", "-c", [[ "$BROWSER" --app="$0" ]] },
+      preview_options = {
+        front_matter = "panel",
+        sync_scroll_type = "top",
+      },
     },
     keys = {
       {
         "<leader>up",
-        "<cmd>LivePreview start<CR>",
-        desc = "Start Live Preview",
+        "<cmd>MarkdownPreviewToggle<CR>",
+        desc = "Toggle Markdown Preview",
       },
     },
   },

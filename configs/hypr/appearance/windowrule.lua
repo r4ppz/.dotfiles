@@ -20,9 +20,17 @@ hl.window_rule({
 })
 
 hl.window_rule({
+  name = "random bs in workspace 3 (based on title)",
+  match = {
+    initial_title = "(?i).*(Visual Studio Code).*",
+  },
+  workspace = 3,
+})
+
+hl.window_rule({
   name = "random bs in workspace 3",
   match = {
-    initial_class = "(?i).*(obsproject|ONLYOFFICE|obsidian|bottles|authenticator|krita|tlauncher|code).*",
+    initial_class = "(?i).*(obsproject|ONLYOFFICE|obsidian|bottles|authenticator|krita|tlauncher).*",
   },
   workspace = 3,
 })
