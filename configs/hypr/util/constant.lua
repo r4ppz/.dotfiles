@@ -12,12 +12,14 @@ M.apps = {
   notifpanel = "swaync-client -t",
   colorpicker = "hyprpicker -a",
   ide = "code",
+  editor = "nvim",
   passmanager = "bitwarden",
   taskmanager = "btop",
   musicplayer = "cliamp",
   bluetooth = "bluetui",
   network = "impala",
   calendar = "gsimplecal",
+  speedtest = "cloudflare-speed-cli",
 }
 
 M.scripts = {
@@ -52,8 +54,7 @@ M.websites = {
   mail = "https://mail.google.com",
   getemoji = "https://getemoji.com",
   monkeytype = "https://monkeytype.com",
-  wifi = "http://192.168.1.254",
-  speedtest = "https://speed.cloudflare.com",
+  wikipedia = "https://en.wikipedia.org/wiki/Main_Page",
 
   -- school
   classroom = "https://classroom.google.com",
@@ -96,7 +97,6 @@ M.websites = {
   leetcode = "https://leetcode.com",
   oklch = "https://www.oklch.co/generator",
 
-  wikipedia = "https://en.wikipedia.org/wiki/Main_Page",
   hl_wiki = "https://wiki.hypr.land",
   qs_wiki = "https://quickshell.org/docs/v0.3.2/types",
   qml_wiki = "https://doc.qt.io/qt-6/reference-overview.html",

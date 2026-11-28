@@ -23,8 +23,8 @@ hl.config({
 
   scrolling = {
     fullscreen_on_one_column = true,
-    column_width = 1,
-    direction = "down",
+    direction = "right",
+    column_width = 0.7,
   },
 })
 

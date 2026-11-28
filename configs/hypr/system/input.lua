@@ -27,7 +27,7 @@ hl.config({
 
   cursor = {
     no_warps = true,
-    inactive_timeout = 20,
+    inactive_timeout = 120,
     no_hardware_cursors = true,
     default_monitor = hl.get_monitor(monitor.external) and monitor.external or monitor.internal,
   },

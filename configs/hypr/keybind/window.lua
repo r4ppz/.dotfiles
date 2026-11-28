@@ -11,7 +11,7 @@ bind(const.mod .. " + SHIFT + P", function()
   hl.dispatch(hl.dsp.window.pin())
 end)
 
--- Focus previous window and bring to top
+-- Focus/cycle window
 bind("ALT + TAB", function()
   if workspace.has_floating_windows() then
     hl.dispatch(hl.dsp.window.cycle_next({
@@ -20,6 +20,8 @@ bind("ALT + TAB", function()
     hl.dispatch(hl.dsp.window.bring_to_top())
   elseif workspace.get_layout() == "master" then
     hl.dispatch(hl.dsp.layout("rollnext"))
+  elseif workspace.get_layout() == "scrolling" then
+    hl.dispatch(hl.dsp.layout("focus r"))
   end
 end)
 
@@ -31,6 +33,20 @@ bind("ALT + SHIFT + TAB", function()
     hl.dispatch(hl.dsp.window.bring_to_top())
   elseif workspace.get_layout() == "master" then
     hl.dispatch(hl.dsp.layout("rollprev"))
+  elseif workspace.get_layout() == "scrolling" then
+    hl.dispatch(hl.dsp.layout("focus l"))
+  end
+end)
+
+bind(const.mod .. " + CTRL + mouse_down", function()
+  if workspace.get_layout() == "scrolling" then
+    hl.dispatch(hl.dsp.layout("focus d"))
+  end
+end)
+
+bind(const.mod .. " + CTRL + mouse_up", function()
+  if workspace.get_layout() == "scrolling" then
+    hl.dispatch(hl.dsp.layout("focus u"))
   end
 end)
 

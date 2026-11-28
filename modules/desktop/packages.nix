@@ -47,6 +47,7 @@
     bluetui
     cliamp
     concord-tui
+    cloudflare-speed-cli
 
     # CLIs
     pinentry-tty

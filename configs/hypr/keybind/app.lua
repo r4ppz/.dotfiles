@@ -6,7 +6,11 @@ bind({
   const.mod .. " + T",
 }, hl.dsp.exec_cmd(const.apps.terminal))
 
-bind(const.mod .. " + SLASH", hl.dsp.exec_cmd(const.scripts.websearch))
+bind({
+  const.mod .. " + SLASH",
+  "ALT + SHIFT + S",
+}, hl.dsp.exec_cmd(const.scripts.websearch))
+
 bind(const.mod .. " + E", hl.dsp.exec_cmd(const.apps.filemanager_gui))
 bind(const.mod .. " + P", hl.dsp.exec_cmd(const.apps.passmanager))
 
@@ -33,6 +37,11 @@ bind(
 )
 
 bind(
+  const.mod .. " + SHIFT + S",
+  hl.dsp.exec_cmd(const.apps.terminal .. " -e --class speedtest " .. const.apps.speedtest)
+)
+
+bind(
   const.mod .. " + SHIFT + B",
   hl.dsp.exec_cmd(const.apps.terminal .. " -e --class bluetooth " .. const.apps.bluetooth)
 )
@@ -54,6 +63,11 @@ bind(
   hl.dsp.exec_cmd(
     const.apps.terminal .. " -d ~/Music/Better/OLD --class musicplayer " .. const.apps.musicplayer .. " ."
   )
+)
+
+bind(
+  const.mod .. " + SHIFT + V",
+  hl.dsp.exec_cmd(const.apps.terminal .. " -d ~/.dotfiles --class dotfiles " .. const.apps.editor)
 )
 
 bind(

@@ -71,6 +71,7 @@ hl.window_rule({
     initial_title = "(?i).*(Rename|Move|File Operation Progress).*",
   },
   size = scaled_size(18, 12),
+  stay_focused = true,
   float = true,
 })
 
@@ -85,7 +86,7 @@ hl.window_rule({
 
 hl.window_rule({
   name = "smt managers",
-  match = { initial_class = "taskmanager|network|bluetooth" },
+  match = { initial_class = "taskmanager|network|bluetooth|speedtest" },
   size = scaled_size(60, 70),
   pin = true,
   float = true,
