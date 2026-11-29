@@ -40,6 +40,7 @@ opt.winborder = "single"
 opt.clipboard = "unnamedplus"
 opt.cursorlineopt = vim.api.nvim_buf_get_name(0) == "" and "number" or "both"
 opt.inccommand = "nosplit"
+opt.guicursor:append("c-ci-cr:ver25")
 
 opt.foldmethod = "expr"
 opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"

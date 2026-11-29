@@ -55,6 +55,28 @@ return {
       win_configs = {
         border = "single",
       },
+
+      keymaps = {
+        -- Navigate back to the parent menu
+        ["h"] = "<C-w>c",
+
+        -- Expand the selected entry if it has children
+        ["l"] = function()
+          local menu_utils = require("dropbar.utils.menu")
+          local menu = menu_utils.get_current()
+
+          if not menu then
+            return
+          end
+
+          local row = vim.api.nvim_win_get_cursor(menu.win)[1]
+          local component = menu.entries[row]:first_clickable()
+
+          if component then
+            menu:click_on(component, nil, 1, "l")
+          end
+        end,
+      },
     },
 
     bar = {

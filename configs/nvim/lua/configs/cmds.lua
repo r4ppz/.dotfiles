@@ -1,5 +1,11 @@
 local cmd = vim.api.nvim_create_user_command
 
+cmd("Q", function()
+  vim.cmd("qa!")
+end, {
+  desc = "Quit all Neovim instances without saving",
+})
+
 cmd("CopyPathAndLine", function()
   local file_path = vim.api.nvim_buf_get_name(0)
   if file_path == "" then

@@ -95,7 +95,7 @@ autocmd({ "FileType", "BufEnter" }, {
     vim.opt_local.pumborder = "single"
     vim.opt_local.complete = ".,w,b,u,t"
 
-    map("i", "<Tab>", function()
+    map("i", { "<Tab>", "<C-n>" }, function()
       if vim.fn.pumvisible() == 1 then
         return "<C-n>"
       end
@@ -107,7 +107,7 @@ autocmd({ "FileType", "BufEnter" }, {
       desc = "Next completion item",
     })
 
-    map("i", "<S-Tab>", function()
+    map("i", { "<S-Tab>", "<C-p>" }, function()
       if vim.fn.pumvisible() == 1 then
         return "<C-p>"
       end
