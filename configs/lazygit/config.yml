@@ -5,9 +5,11 @@ gui:
   tabWidth: 2
   expandFocusedSidePanel: true
   expandedSidePanelWeight: 3
-  mainPanelSplitMode: horizontal
-  useHunkModeInDiffView: false
+  mainPanelSplitMode: auto
   showFileTree: false
+
+  useHunkModeInDiffView: false
+  wrapLinesInDiffView: false
 
   showListFooter: true
   showBottomLine: true

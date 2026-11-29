@@ -19,6 +19,7 @@ hl.config({
     always_follow_on_dnd = true,
     close_special_on_empty = true,
     middle_click_paste = true,
+    initial_workspace_tracking = 2,
 
     mouse_move_enables_dpms = true,
     key_press_enables_dpms = true,

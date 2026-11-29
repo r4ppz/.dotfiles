@@ -25,6 +25,10 @@ ueberzug_scale = 1
 ueberzug_offset = [0, 0, 0, 0]
 
 [opener]
+nvim_dir = [
+  { run = "cd %s1 && exec ${EDITOR:-nvim}", desc = "$EDITOR (cwd)", for = "unix", block = true },
+]
+
 edit = [
   { run = "${EDITOR:-vi} %s", desc = "$EDITOR", for = "unix", block = true },
   { run = "code %s", desc = "code", for = "windows", orphan = true },
@@ -61,7 +65,7 @@ download = [
 rules = [
   # Folder
   { url = "*/", use = [
-    "edit",
+    "nvim_dir",
     "open",
     "reveal",
   ] },

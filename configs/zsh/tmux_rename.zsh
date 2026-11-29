@@ -36,6 +36,9 @@ typeset -gA PROC_MAP=(
   rss RSS
   bulletty RSS
   concord DISC
+  nh NIX
+  nix NIX
+  man MAN
 )
 
 typeset -gA DIR_MAP=(

@@ -47,6 +47,7 @@ _:
       "audio/mpeg" = [ "mpv.desktop" ];
       "audio/flac" = [ "mpv.desktop" ];
       "audio/ogg" = [ "mpv.desktop" ];
+      "audio/x-opus+ogg" = [ "mpv.desktop" ];
       "audio/wav" = [ "mpv.desktop" ];
       "audio/aac" = [ "mpv.desktop" ];
       "audio/opus" = [ "mpv.desktop" ];
@@ -60,7 +61,7 @@ _:
 
       # Documents
       "application/pdf" = [ "okularApplication_pdf.desktop" ];
-      "application/epub+zip" = [ "okularApplication_pdf.desktop" ];
+      "application/epub+zip" = [ "okularApplication_epub.desktop" ];
 
       "application/vnd.openxmlformats-officedocument.wordprocessingml.document" = [
         "onlyoffice-desktopeditors.desktop"

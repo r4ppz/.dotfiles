@@ -150,7 +150,7 @@ end, {
   desc = "Workspace Diagnostics (Trouble)",
 })
 
-map("n", "<leader>ls", function()
+map("n", { "<leader>ls", "gs" }, function()
   require("utils.window").toggle_panel(function()
     require("outline").toggle()
   end, "Outline")
