@@ -1,13 +1,12 @@
 {
 	"name": "Vimium C",
-	"@time": "11/16/2026, 9:22:55 PM",
-	"time": 1794835375529,
+	"@time": "11/29/2026, 9:25:17 AM",
+	"time": 1795915517242,
 	"environment": {
 		"extension": "2.13.1",
 		"platform": "linux",
-		"chromium": 157
+		"chromium": 158
 	},
-	"allBrowserUrls": true,
 	"exclusionRules": [],
 	"keyLayout": 2,
 	"keyMappings": [
@@ -16,9 +15,9 @@
 		"",
 		"map g? showHelp",
 		"",
-		"map i enterInsertMode",
 		"map v enterVisualMode",
 		"map V enterVisualLineMode",
+		"map gs LinkHints.activateSelect",
 		"",
 		"map <space> LinkHints.activate",
 		"map <s-space> LinkHints.activateFocus",
