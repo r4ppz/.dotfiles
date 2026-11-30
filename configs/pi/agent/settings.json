@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.6.1",
   "defaultProvider": "groq",
   "defaultModel": "openai/gpt-oss-120b",
   "defaultThinkingLevel": "low",
@@ -17,7 +17,6 @@
   },
   "tuiMode": "fullscreen",
   "hideThinkingBlock": false,
-  "showCacheMissNotices": false,
   "cacheWarming": "streaming",
   "steeringMode": "one-at-a-time",
   "followUpMode": "one-at-a-time",
@@ -85,5 +84,11 @@
   "enableAnalytics": false,
   "warnings": {
     "anthropicExtraUsage": true
+  },
+  "notices": {
+    "cacheMisses": false,
+    "cacheWarming": false,
+    "compactionCosts": false,
+    "reasoningDrops": false
   }
 }
