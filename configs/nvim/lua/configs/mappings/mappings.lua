@@ -1,6 +1,3 @@
--- I use both vim and emacs style editing btw
--- and plus my wierd arrow centric remaps.
-
 -- Most of these mappings will only work in modern terminal emulators.
 
 require("configs.mappings.custom")
@@ -47,7 +44,7 @@ require("configs.mappings.bufwin")
 -- M-q = Close buffer
 -- M-a = Undo
 -- M-d = Redo
--- M-o/i = Incremental selection (using treesitter)
+-- M-o/i = Incremental selection
 -- M-S-b = Task Manager (Btop)
 -- M-S-d = Docker Client (Lazydocker)
 --
@@ -56,12 +53,12 @@ require("configs.mappings.bufwin")
 -- Select all      = C-a
 -- Save (+Format)  = C-s
 -- Comment         = C-/
+-- Fold toggle     = Tab
 --
 -- LSP:
 -- Reference              = gr
 -- Definition             = gd
 -- Implementation         = gi
--- Incremental Selection  = enter/M-o
 -- more lsp stuff  = leader + l
 --
 -- ...and many more (leader, see mappings/ and plugins/)
@@ -76,6 +73,6 @@ require("configs.mappings.bufwin")
 -- I mostly use vim bindingss, emacs on insert mode and sometimes arrowkeys just for the convenience
 -- I try to not remove the default mappings as much as possible for compatibility.
 --
--- System-wide rebinds (see: nixos/configuration.nix:282)
+-- System-wide rebinds (see: nixos/configuration.nix:303)
 -- CapsLock = Esc
 -- Ctrl+M = Enter

@@ -55,7 +55,7 @@ map("v", { "<C-A-Down>", "<C-j>" }, ":m '>+1<CR>gv=gv<C-l>", { desc = "Move sele
 map("v", { "<", "<C-h>" }, "<gv", { desc = "Indent left and reselect" })
 map("v", { ">", "<C-l>" }, ">gv", { desc = "Indent right and reselect" })
 
--- Ctrl+Up/Down scroll one line
+-- Scroll one line
 map({ "n", "v" }, { "<C-Down>", "J" }, "<C-e>", { desc = "Scroll window down one line" })
 map({ "n", "v" }, { "<C-Up>", "K" }, "<C-y>", { desc = "Scroll window up one line" })
 map("i", "<C-Down>", "<C-o><C-e>", { desc = "Scroll window down one line in insert mode" })
@@ -73,6 +73,19 @@ map("t", "<C-q>", "<C-\\><C-N>", { desc = "Escape terminal mode" })
 -- Comment
 map("n", "<C-_>", "gcc", { desc = "toggle comment", remap = true })
 map("v", "<C-_>", "gc", { desc = "toggle comment", remap = true })
+
+-- Toogle folds
+map("n", "<Tab>", "za", {
+  noremap = true,
+  silent = true,
+  desc = "Toggle fold under cursor",
+})
+
+map("n", "<S-Tab>", "zA", {
+  noremap = true,
+  silent = true,
+  desc = "Toggle all folds recursively",
+})
 
 -- Not needed now cause I use emacs on insert now
 -- map("i", "<C-h>", "<Left>", { desc = "Move left" })
