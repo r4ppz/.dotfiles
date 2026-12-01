@@ -130,6 +130,7 @@
         invert = true;
         show_help = false;
         enter_accept = true;
+        auto_sync = false;
         theme.name = "gruvbox";
         ui.columns = [ "command" ];
       };
