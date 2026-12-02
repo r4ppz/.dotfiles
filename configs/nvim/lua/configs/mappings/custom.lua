@@ -133,8 +133,10 @@ map({ "n", "i" }, "<C-l>", function()
   vim.cmd("nohlsearch")
   vim.api.nvim_echo({}, false, {})
   vim.cmd("redraw!")
+  local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
 end, {
-  desc = "Clear highlights, redraw, and clear command line",
+  desc = "Clear highlights, redraw, clear cmdline and multicursor",
 })
 
 --------------------------------------------------------
@@ -213,7 +215,6 @@ map({ "n", "v" }, "s", '"_s', { desc = "Substitute without yanking (visual)" })
 map({ "n", "v" }, "S", '"_S', { desc = "Substitute line without yanking (normal)" })
 
 map({ "n", "v" }, "q", "<Nop>", { desc = "Disable recording macro (q)" })
-map({ "n", "v" }, "Q", "<Nop>", { desc = "Disable Ex mode (Q)" })
 
 map("n", "p", "]p", { desc = "Paste and adjust indent" })
 map("n", "P", "[p", { desc = "Paste before and adjust indent" })
