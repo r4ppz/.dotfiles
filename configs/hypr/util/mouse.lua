@@ -82,8 +82,8 @@ function M.hide()
   local monitor = hl.get_active_monitor()
   if monitor then
     hl.dispatch(hl.dsp.cursor.move({
-      x = monitor.x + monitor.width - 1,
-      y = monitor.y + monitor.height - 1,
+      x = monitor.x + monitor.mode.width - 1,
+      y = monitor.y + monitor.mode.height - 1,
     }))
   end
 end
@@ -94,8 +94,8 @@ function M.center()
   local monitor = hl.get_active_monitor()
   if monitor then
     hl.dispatch(hl.dsp.cursor.move({
-      x = math.floor(monitor.x + monitor.width / 2),
-      y = math.floor(monitor.y + monitor.height / 2),
+      x = math.floor(monitor.x + monitor.mode.width / 2),
+      y = math.floor(monitor.y + monitor.mode.height / 2),
     }))
   end
 end
