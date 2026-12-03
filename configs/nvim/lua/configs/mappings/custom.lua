@@ -226,26 +226,30 @@ map({ "n", "v" }, "C", '"_C', { desc = "Change to end of line without yanking" }
 map({ "n", "v" }, "d", '"_d', { desc = "Delete without yanking" })
 map({ "n", "v" }, "D", '"_D', { desc = "Delete to end of line without yanking" })
 
--- what the fuck am I doing?
-map("n", "X", "D", { desc = "Cut line" })
--- map("n", "xx", "dd", { desc = "Cut line" })
+local function set_highlight(pattern)
+  vim.fn.setreg("/", pattern)
+  vim.opt.hlsearch = true
+end
 
 -- Highlights the word without jumping to the next occurrence (smart-case)
-map(
-  "n",
-  "#",
-  [[<Cmd>let @/ = (expand('<cword>') =~# '\u' ? '\C' : '\c') . '\<' . expand('<cword>') . '\>'<CR><Cmd>set hlsearch<CR>]],
-  {
-    desc = "Highlight word (no jump, smart-case)",
-  }
-)
+map("n", "#", function()
+  local word = vim.fn.expand("<cword>")
+  local case = word:match("%u") and "\\C" or "\\c"
+  set_highlight(case .. "\\<" .. word .. "\\>")
+end, {
+  desc = "Highlight word (no jump, smart-case)",
+})
 
 -- Highlights the visual selection (multiline, smart-case)
-map(
-  "x",
-  "#",
-  [["zy<Cmd>let @/ = (@z =~# '\u' ? '\C\V' : '\c\V') . substitute(escape(@z, '/\'), '\n', '\\n', 'g')<CR><Cmd>set hlsearch<CR>]],
-  {
-    desc = "Highlight selection (no jump, smart-case)",
-  }
-)
+map("x", "#", function()
+  local text = table.concat(
+    vim.fn.getregion(vim.fn.getpos("v"), vim.fn.getpos("."), { type = vim.fn.mode() }),
+    "\n"
+  )
+  local case = text:match("%u") and "\\C\\V" or "\\c\\V"
+  local escaped = text:gsub("[/\\]", "\\%0"):gsub("\n", "\\n")
+  set_highlight(case .. escaped)
+  vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "x", false)
+end, {
+  desc = "Highlight selection (no jump, smart-case)",
+})
