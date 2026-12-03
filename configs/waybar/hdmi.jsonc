@@ -55,6 +55,9 @@
       "8": "",
       "9": "󰍹",
       "10": "󰭴",
+      "special:window1": "󱚝",
+      "special:window2": "󰝚",
+      "special:minimize": "󰖰",
       "special": ""
     },
     "persistent-workspaces": {
