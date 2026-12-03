@@ -77,7 +77,7 @@ typeset -gA DIR_MAP_PREFIX=(
   "/tmp" TEMP
   "/run/media" MOUNT
   "/mnt/SHARED" SHARED
-  "/mnt/SHARED/Music (Better)/" MUSIC
+  "/mnt/SHARED/Music" MUSIC
 
   "$HOME/.local" LOCAL
   "$HOME/Books" BOOKS
