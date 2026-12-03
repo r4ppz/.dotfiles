@@ -66,8 +66,8 @@ hl.workspace_rule({
   layout = "dwindle",
 })
 
-bind(const.mod .. " + BACKSLASH", hl.dsp.workspace.toggle_special("window2"))
-bind(const.mod .. " + SHIFT + BACKSLASH", hl.dsp.window.move({ workspace = "special:window2" }))
+bind(const.mod .. " + P", hl.dsp.workspace.toggle_special("window2"))
+bind(const.mod .. " + SHIFT + P", hl.dsp.window.move({ workspace = "special:window2" }))
 
 hl.workspace_rule({
   monitor = hl.get_monitor(monitor.external) and monitor.external or monitor.internal,
@@ -100,4 +100,5 @@ hl.workspace_rule({
 })
 
 bind(const.mod .. " + grave", hl.dsp.workspace.toggle_special("minimize"))
+bind(const.mod .. " + SHIFT + grave", hl.dsp.window.move({ workspace = "special:minimize" }))
 bind(const.mod .. " + X", hl.dsp.window.move({ workspace = "special:minimize" }))

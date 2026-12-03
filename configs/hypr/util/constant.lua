@@ -53,7 +53,6 @@ M.websites = {
   drive = "https://drive.google.com/drive/my-drive",
   mail = "https://mail.google.com",
   getemoji = "https://getemoji.com",
-  monkeytype = "https://monkeytype.com",
   wikipedia = "https://en.wikipedia.org/wiki/Main_Page",
 
   -- school
@@ -62,6 +61,8 @@ M.websites = {
   gdocs = "https://docs.google.com/document/u/0/",
 
   -- media stuff
+  reddit = "https://www.reddit.com",
+  discord = "https://discord.com/channels/@me",
   annas_archive = "https://annas-archive.pk",
   youtube = "https://www.youtube.com",
   facebook = "https://www.facebook.com/messages",
