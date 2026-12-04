@@ -4,6 +4,7 @@ hl.on("hyprland.start", function()
   monitor.apply_config()
 
   hl.exec_cmd("warp-cli connect")
+  hl.exec_cmd("warp-taskbar")
 end)
 
 hl.on("hyprland.shutdown", function()
