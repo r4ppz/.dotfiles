@@ -76,6 +76,7 @@ hl.define_submap("AI Slop", "reset", function()
   bind_site(const.apps.browser, "S", const.websites.googleaistudio)
   bind_site(const.apps.browser, "Z", const.websites.zai)
   bind_site(const.apps.browser, "L", const.websites.lumo)
+  bind_site(const.apps.browser, "R", const.websites.google_search)
 
   bind({ "catchall", "ESCAPE" }, hl.dsp.submap("reset"))
 end)

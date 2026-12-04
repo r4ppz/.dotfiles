@@ -16,8 +16,7 @@ bind(const.mod .. " + SHIFT + N", hl.dsp.exec_cmd(const.apps.notifpanel))
 
 bind(
   const.mod .. " + SHIFT + RETURN",
-  hl.dsp.exec_cmd(const.apps.terminal .. " -e zsh -lic 't'"),
-  { tag = "+mainTmux" }
+  hl.dsp.exec_cmd(const.apps.terminal .. " -e zsh -lic 't'", { tag = "+mainTmux" })
 )
 
 bind(
@@ -30,7 +29,7 @@ bind(
 )
 
 bind(
-  const.mod .. " + SHIFT + C",
+  "ALT + SHIFT + C",
   hl.dsp.exec_cmd(const.apps.terminal .. " -e zsh -lic 'exec pi --no-session --no-tools'", { tag = "+pi" })
 )
 

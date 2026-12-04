@@ -10,7 +10,7 @@ end
 hl.window_rule({
   name = "Belongs to special*ll*",
   match = {
-    initial_class = "(?i).*(gemini\\.google|).*",
+    initial_class = "(?i).*(gemini|chatgpt).*",
   },
   workspace = wsrule.sws_names.llm,
 })
@@ -30,17 +30,29 @@ hl.window_rule({
 })
 
 hl.window_rule({
-  name = "random bs in workspace 3 (based on title)",
-  match = {
-    initial_title = "(?i).*(Visual Studio Code).*",
-  },
-  workspace = 3,
+  name = "main terminal in workspace 2 (based on tag)",
+  match = { tag = "mainTmux" },
+  workspace = 2,
+})
+
+hl.window_rule({
+  name = "localhost in workspace 2",
+  match = { initial_class = "(?i)localhost" },
+  workspace = 2,
 })
 
 hl.window_rule({
   name = "random bs in workspace 3",
   match = {
     initial_class = "(?i).*(obsproject|ONLYOFFICE|obsidian|bottles|authenticator|krita|tlauncher|bitwarden).*",
+  },
+  workspace = 3,
+})
+
+hl.window_rule({
+  name = "random bs in workspace 3 (based on title)",
+  match = {
+    initial_title = "(?i).*(Visual Studio Code).*",
   },
   workspace = 3,
 })
