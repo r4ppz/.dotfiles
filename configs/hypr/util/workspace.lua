@@ -1,11 +1,16 @@
 local M = {}
 
+function M.strip_special(name)
+  local clean = name:gsub("^special:", "")
+  return clean
+end
+
 function M.close_active_special()
   local active_special = hl.get_active_special_workspace()
   if not active_special then
     return
   end
-  local name = active_special.name:gsub("^special:", "")
+  local name = M.strip_special(active_special.name)
   hl.dispatch(hl.dsp.workspace.toggle_special(name))
 end
 

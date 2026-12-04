@@ -8,6 +8,7 @@ require("appearance.general")
 require("appearance.misc")
 require("appearance.layout")
 require("appearance.windowrule")
+require("appearance.workspacerule")
 require("appearance.animation")
 
 require("keybind.key")

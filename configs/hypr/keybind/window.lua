@@ -1,5 +1,5 @@
 local const = require("util.constant")
-local workspace = require("util.workspace")
+local ws = require("util.workspace")
 local bind = require("util.bind")
 
 bind(const.mod .. " + SHIFT + Q", hl.dsp.window.close())
@@ -13,39 +13,39 @@ end)
 
 -- Focus/cycle window
 bind("ALT + TAB", function()
-  if workspace.has_floating_windows() then
+  if ws.has_floating_windows() then
     hl.dispatch(hl.dsp.window.cycle_next({
       next = true,
     }))
     hl.dispatch(hl.dsp.window.bring_to_top())
-  elseif workspace.get_layout() == "master" then
+  elseif ws.get_layout() == "master" then
     hl.dispatch(hl.dsp.layout("rollnext"))
-  elseif workspace.get_layout() == "scrolling" then
+  elseif ws.get_layout() == "scrolling" then
     hl.dispatch(hl.dsp.layout("focus r"))
   end
 end)
 
 bind("ALT + SHIFT + TAB", function()
-  if workspace.has_floating_windows() then
+  if ws.has_floating_windows() then
     hl.dispatch(hl.dsp.window.cycle_next({
       next = false,
     }))
     hl.dispatch(hl.dsp.window.bring_to_top())
-  elseif workspace.get_layout() == "master" then
+  elseif ws.get_layout() == "master" then
     hl.dispatch(hl.dsp.layout("rollprev"))
-  elseif workspace.get_layout() == "scrolling" then
+  elseif ws.get_layout() == "scrolling" then
     hl.dispatch(hl.dsp.layout("focus l"))
   end
 end)
 
 bind(const.mod .. " + CTRL + mouse_down", function()
-  if workspace.get_layout() == "scrolling" then
+  if ws.get_layout() == "scrolling" then
     hl.dispatch(hl.dsp.layout("focus d"))
   end
 end)
 
 bind(const.mod .. " + CTRL + mouse_up", function()
-  if workspace.get_layout() == "scrolling" then
+  if ws.get_layout() == "scrolling" then
     hl.dispatch(hl.dsp.layout("focus u"))
   end
 end)

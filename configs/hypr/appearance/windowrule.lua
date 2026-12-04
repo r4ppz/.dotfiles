@@ -1,3 +1,5 @@
+local wsrule = require("appearance.workspacerule")
+
 -- Size of a float win as a % relative to monitor.
 local function scaled_size(w, h)
   return { "monitor_w * " .. (w / 100), "monitor_h * " .. (h / 100) }
@@ -6,11 +8,19 @@ end
 -- Pin window to a specific workspace
 
 hl.window_rule({
-  name = "Belongs to special:window2",
+  name = "Belongs to special*ll*",
   match = {
-    initial_class = "(?i).*(music|bitwarden).*",
+    initial_class = "(?i).*(gemini\\.google|).*",
   },
-  workspace = "special:window2",
+  workspace = wsrule.sws_names.llm,
+})
+
+hl.window_rule({
+  name = "Belongs to special*med*a",
+  match = {
+    initial_class = "(?i).*(music|facebook|discord|reddit|youtube).*",
+  },
+  workspace = wsrule.sws_names.media,
 })
 
 hl.window_rule({
@@ -30,7 +40,7 @@ hl.window_rule({
 hl.window_rule({
   name = "random bs in workspace 3",
   match = {
-    initial_class = "(?i).*(obsproject|ONLYOFFICE|obsidian|bottles|authenticator|krita|tlauncher).*",
+    initial_class = "(?i).*(obsproject|ONLYOFFICE|obsidian|bottles|authenticator|krita|tlauncher|bitwarden).*",
   },
   workspace = 3,
 })
