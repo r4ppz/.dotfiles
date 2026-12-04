@@ -1,16 +1,12 @@
 local wsrule = require("appearance.workspacerule")
-
--- Size of a float win as a % relative to monitor.
-local function scaled_size(w, h)
-  return { "monitor_w * " .. (w / 100), "monitor_h * " .. (h / 100) }
-end
+local monitor = require("system.monitor")
 
 -- Pin window to a specific workspace
 
 hl.window_rule({
   name = "Belongs to special*ll*",
   match = {
-    initial_class = "(?i).*(gemini|chatgpt).*",
+    initial_class = "(?i).*(gemini|chatgpt|brave-www\\.google\\.com__search).*",
   },
   workspace = wsrule.sws_names.llm,
 })
@@ -79,7 +75,7 @@ hl.window_rule({
   match = {
     initial_class = "(?i).*xdg-desktop-portal-gtk.*",
   },
-  size = scaled_size(35, 45),
+  size = monitor.scaled_size(35, 45),
   pin = true,
   float = true,
   center = true,
@@ -90,7 +86,7 @@ hl.window_rule({
   match = {
     initial_title = "(?i).*(Open File|Open Files|Save File|Open Folder|Choose Files|Choose Folder|Create Folder|Select Folder|Open Document|Save As).*",
   },
-  size = scaled_size(35, 45),
+  size = monitor.scaled_size(35, 45),
   pin = true,
   float = true,
 })
@@ -100,7 +96,7 @@ hl.window_rule({
   match = {
     initial_title = "(?i).*(Rename|Move|File Operation Progress).*",
   },
-  size = scaled_size(18, 12),
+  size = monitor.scaled_size(18, 12),
   stay_focused = true,
   float = true,
 })
@@ -117,7 +113,7 @@ hl.window_rule({
 hl.window_rule({
   name = "smt managers",
   match = { initial_class = "taskmanager|network|bluetooth|speedtest" },
-  size = scaled_size(60, 70),
+  size = monitor.scaled_size(60, 70),
   pin = true,
   float = true,
   center = true,
@@ -128,7 +124,7 @@ hl.window_rule({
   match = {
     initial_class = "(?i).*(nm-connection-editor|blueman-manager).*$",
   },
-  size = scaled_size(40, 45),
+  size = monitor.scaled_size(40, 45),
   pin = true,
   float = true,
   center = true,
@@ -139,7 +135,7 @@ hl.window_rule({
   match = {
     initial_class = "(?i).*ai__chat.*",
   },
-  size = scaled_size(40, 55),
+  size = monitor.scaled_size(40, 55),
   pin = true,
   float = true,
   center = true,
@@ -148,7 +144,7 @@ hl.window_rule({
 hl.window_rule({
   name = "tempai using a tag",
   match = { tag = "pi" },
-  size = scaled_size(40, 55),
+  size = monitor.scaled_size(40, 55),
   pin = true,
   float = true,
   center = true,

@@ -71,4 +71,9 @@ end
 
 M.apply_config()
 
+-- Size of a float win as a % relative to monitor.
+function M.scaled_size(w, h)
+  return { "monitor_w * " .. (w / 100), "monitor_h * " .. (h / 100) }
+end
+
 return M

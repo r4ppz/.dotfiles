@@ -45,6 +45,10 @@ hl.workspace_rule({
     right = 390,
     left = 390,
   },
+  layout = "scrolling",
+  layout_opts = {
+    column_width = 1, -- this isnt working but I wish it did
+  },
 })
 
 hl.workspace_rule({
