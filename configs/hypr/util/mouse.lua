@@ -23,7 +23,7 @@ end
 function M.click(button)
   if button == "left" then
     process.run(YDOTOOL.left_click)
-    hl.dispatch(hl.dsp.submap("reset"))
+    hl.dispatch(hl.dsp.submap("reset")) -- just a preference
   elseif button == "right" then
     process.run(YDOTOOL.right_click)
   elseif button == "middle" then
@@ -76,7 +76,7 @@ function M.move(direction, speed)
   end
 end
 
---- Move the pointer in the bottom-right outer gap and hides it.
+--- Hide cursor and move to bottom left
 function M.hide()
   hl.config({ ["cursor.invisible"] = true })
   local monitor = hl.get_active_monitor()
@@ -88,7 +88,7 @@ function M.hide()
   end
 end
 
---- Shows the pointer again, centered on the active monitor.
+-- Unhide cursor and center it
 function M.center()
   hl.config({ ["cursor.invisible"] = false })
   local monitor = hl.get_active_monitor()

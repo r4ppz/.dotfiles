@@ -12,7 +12,6 @@ bind({
 }, hl.dsp.exec_cmd(const.scripts.websearch))
 
 bind(const.mod .. " + E", hl.dsp.exec_cmd(const.apps.filemanager_gui))
-bind(const.mod .. " + BACKSPACE", hl.dsp.exec_cmd(const.scripts.powermenu))
 bind(const.mod .. " + SHIFT + N", hl.dsp.exec_cmd(const.apps.notifpanel))
 
 bind(

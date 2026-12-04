@@ -4,7 +4,10 @@ local zoom = require("util.zoom")
 local bind = require("util.bind")
 
 -- Power menu
-bind("XF86PowerOff", hl.dsp.exec_cmd(const.scripts.powermenu))
+bind({
+  "XF86PowerOff",
+  const.mod .. " + BACKSPACE",
+}, hl.dsp.exec_cmd(const.scripts.powermenu))
 
 -- Media keys
 bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(const.scripts.mediactl .. " volume-up"), { repeating = true })
