@@ -40,6 +40,8 @@ map({ "n", "x", "o" }, { "M", "~" }, "%", {
 })
 
 -- Scroll half page and center
+map("n", "<C-f>", "<C-f>zz", { desc = "Scroll full page down and center" })
+map("n", "<C-b>", "<C-b>zz", { desc = "Scroll full page up and center" })
 map("n", { "<S-Up>", "<C-u>" }, "<C-u>zz", { desc = "Scroll half a page up and center" })
 map("n", { "<S-Down>", "<C-d>" }, "<C-d>zz", { desc = "Scroll half a page down and center" })
 map("i", "<S-Up>", "<C-o><C-u><C-o>zz", { desc = "Scroll half a page up and center" })
