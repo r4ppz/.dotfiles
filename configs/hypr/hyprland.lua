@@ -13,6 +13,5 @@ require("appearance.animation")
 
 require("keybind.key")
 require("keybind.app")
-require("keybind.submap")
 require("keybind.window")
 require("keybind.workspace")

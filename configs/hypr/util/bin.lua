@@ -1,7 +1,5 @@
 local M = {}
 
-M.mod = "SUPER"
-
 M.apps = {
   terminal = "kitty",
   browser = "brave-origin",
