@@ -117,6 +117,7 @@ hl.window_rule({
   pin = true,
   float = true,
   center = true,
+  stay_focused = true,
 })
 
 hl.window_rule({
