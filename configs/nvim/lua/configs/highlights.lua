@@ -4,10 +4,10 @@ local function set_highlights()
   vim.api.nvim_set_hl(0, "LspReferenceWrite", { underline = true, bg = "none" })
   vim.api.nvim_set_hl(0, "LspReferenceTarget", {})
 
-  vim.api.nvim_set_hl(0, "MatchParen", {
-    fg = "#83A598",
-    bg = "#444444",
-  })
+  vim.api.nvim_set_hl(0, "MatchParenCur", { fg = "#83A598", bg = "#444444" })
+  vim.api.nvim_set_hl(0, "MatchWord", { fg = "", bg = "#444444" })
+  vim.api.nvim_set_hl(0, "MatchWordCur", { fg = "", bg = "#444444" })
+  vim.api.nvim_set_hl(0, "MatchParen", { fg = "#83A598", bg = "#444444" })
 
   vim.api.nvim_set_hl(0, "NvimDapVirtualText", { fg = "#56b6c2", italic = true })
   vim.api.nvim_set_hl(0, "NvimDapVirtualTextChanged", { fg = "#d19a66" })

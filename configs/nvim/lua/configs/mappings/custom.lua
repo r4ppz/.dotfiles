@@ -35,10 +35,6 @@ map("i", "<C-j>", "<CR>", { desc = "New line" })
 map("i", "<C-n>", "<Down>", { desc = "Move down" })
 map("i", "<C-p>", "<Up>", { desc = "Move up" })
 
-map({ "n", "x", "o" }, { "M", "~" }, "%", {
-  desc = "Jump to matching pair",
-})
-
 -- Scroll half page and center
 map("n", "<C-f>", "<C-f>zz", { desc = "Scroll full page down and center" })
 map("n", "<C-b>", "<C-b>zz", { desc = "Scroll full page up and center" })
