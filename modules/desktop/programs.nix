@@ -22,6 +22,7 @@ _:
       extensions = [
         { id = "hfjbmagddngcpeloejdejnfgbamkjaeg"; } # Vimium C
         { id = "nngceckbapebfimnlniiiahkandclblb"; } # Bitwarden
+        { id = "jinjaccalgkegednnccohejagnlnfdag"; } # Violentmonkey
       ];
       commandLineArgs = [
         "--disable-features=WaylandWpColorManagerV1"
