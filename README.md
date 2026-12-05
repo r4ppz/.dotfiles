@@ -1,4 +1,6 @@
-## All my configurations and scripts in a single repo.
+### All my configurations and scripts in a single repo.
+
+_This is the result of hundreds of hours in front of my computer._
 
 > NixOS + Home Manager (flake-based)
 
@@ -6,7 +8,7 @@
 
 ![neovim](assets/screenshot_2026-11-20_21-27-40.png)
 
-## Stack
+### Stack
 
 - OS: NixOS
 - Compositor: Hyprland
@@ -14,7 +16,7 @@
 - Shell: Zsh
 - Terminal: Kitty + Tmux
 
-## Structure
+### Structure
 
 ```
 .
@@ -27,19 +29,19 @@
 │   ├── dev/                 Languages, LSPs, formatters, linters, tools
 │   └── home/                Env vars, paths, symlinks, MIME
 ├── configs/                 Dotfiles, symlinked into ~ (not nixified :/)
-│   ├── zsh/                 Shell; .zshrc, prompt, plugins, aliases, etc.
-│   ├── tmux/                Multiplexer; .tmux.conf
-│   ├── kitty/               Terminal; kitty.conf + theme
-│   ├── hypr/                Compositor; Hyprland (Lua)
+│   ├── zsh/                 .zshrc, prompt, plugins, aliases, etc.
+│   ├── tmux/                .tmux.conf
+│   ├── kitty/               kitty.conf + theme
+│   ├── hypr/                Hyprland (Lua)
 │   │   ├── hyprland.lua     Entry point; loads the folders below
 │   │   ├── system/          Env, events, monitors, input, permissions
-│   │   ├── appearance/      General, layout, window rules, animations
+│   │   ├── appearance/      General, layout, window/workspace rules, animations
 │   │   ├── keybind/         Keys, apps, windows, workspaces, submaps
 │   │   ├── util/            Shared helpers (bind, workspace, notify, etc.)
 │   │   └── *.conf           Idle, lock, paper, sunset, xdg portal
-│   ├── nvim/                Main editor; Neovim (NvChad + Lazy)
+│   ├── nvim/                Neovim (NvChad + Lazy)
 │   │   ├── init.lua         Entry point; bootstrap lazy, load configs
-│   │   ├── lua/chadrc.lua   Theme config
+│   │   ├── lua/chadrc.lua   Theme/UI config
 │   │   ├── lua/configs/     Options, autocmds, cmds, highlights, mappings/,
 │   │   │                    servers/, debuggers/, llm/
 │   │   ├── lua/plugins/     One file per plugin
@@ -50,6 +52,6 @@
 │       opencode/, vimiumc/, etc.
 ├── checks.nix,              Format + lint checks
 ├── devshell.nix             Dev shell/environment
-├── scripts/                 Helper bash scripts
+├── scripts/                 Helper scripts
 └── assets/                  Wallpapers, screenshots
 ```
