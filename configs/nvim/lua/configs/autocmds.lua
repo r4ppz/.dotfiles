@@ -95,6 +95,13 @@ autocmd({ "FileType", "BufEnter" }, {
     vim.opt_local.pumborder = "single"
     vim.opt_local.complete = ".,w,b,u,t"
 
+    -- CopilotChat sets these with vim.wo, which also changes the global value
+    vim.schedule(function()
+      vim.opt_global.foldcolumn = "0"
+      vim.opt_global.foldmethod = "expr"
+      vim.opt_global.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+    end)
+
     map("i", { "<Tab>", "<C-n>" }, function()
       if vim.fn.pumvisible() == 1 then
         return "<C-n>"
@@ -165,6 +172,24 @@ autocmd("FileType", {
     vim.opt_local.breakindent = true
     vim.opt_local.textwidth = 120
     vim.opt_local.formatoptions:append("t")
+  end,
+})
+
+autocmd("BufEnter", {
+  group = mygroup,
+  desc = "Close outline when entering a buffer without a provider",
+  callback = function()
+    if vim.bo.buftype ~= "" or vim.bo.filetype == "Outline" then
+      return
+    end
+    if not package.loaded["outline"] then
+      return
+    end
+
+    local outline = require("outline")
+    if outline.is_open() and not outline.has_provider() then
+      outline.close()
+    end
   end,
 })
 

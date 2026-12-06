@@ -2,6 +2,7 @@ local submap = require("util.submap")
 local ws = require("util.workspace")
 local bind = require("util.bind")
 
+-- Sway inspired
 bind("SUPER + SHIFT + Q", hl.dsp.window.close())
 bind("SUPER + SHIFT + SPACE", hl.dsp.window.float({ action = "toggle" }))
 
@@ -47,14 +48,20 @@ bind(
 bind("SUPER + mouse:272", hl.dsp.window.drag())
 bind("SUPER + mouse:273", hl.dsp.window.resize())
 
+-- Window actions submap
 bind("SUPER + W", function()
   submap.enter("Window", false)
 end)
 
 hl.define_submap("Window", function()
+  -- Nvim inspired?
   bind("Q", submap.exec_once(hl.dsp.window.close()))
-  bind("SHIFT + Q", submap.exec_once(hl.dsp.window.kill()))
+  bind({ "LEFT", "H" }, submap.exec_once(hl.dsp.focus({ direction = "l" })))
+  bind({ "RIGHT", "L" }, submap.exec_once(hl.dsp.focus({ direction = "r" })))
+  bind({ "UP", "K" }, submap.exec_once(hl.dsp.focus({ direction = "u" })))
+  bind({ "DOWN", "J" }, submap.exec_once(hl.dsp.focus({ direction = "d" })))
 
+  bind("SHIFT + Q", submap.exec_once(hl.dsp.window.kill()))
   bind("C", submap.exec_once(hl.dsp.window.center()))
 
   bind("F", hl.dsp.window.fullscreen({ action = "toggle" }))
@@ -72,11 +79,6 @@ hl.define_submap("Window", function()
     hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
     hl.dispatch(hl.dsp.window.pin())
   end)
-
-  bind({ "LEFT", "H" }, submap.exec_once(hl.dsp.focus({ direction = "l" })))
-  bind({ "RIGHT", "L" }, submap.exec_once(hl.dsp.focus({ direction = "r" })))
-  bind({ "UP", "K" }, submap.exec_once(hl.dsp.focus({ direction = "u" })))
-  bind({ "DOWN", "J" }, submap.exec_once(hl.dsp.focus({ direction = "d" })))
 
   bind({
     "SHIFT + LEFT",
@@ -113,5 +115,5 @@ hl.define_submap("resize", function()
   bind({ "up", "k" }, hl.dsp.window.resize({ x = 0, y = -step, relative = true }), { repeating = true })
   bind({ "down", "j" }, hl.dsp.window.resize({ x = 0, y = step, relative = true }), { repeating = true })
 
-  bind("escape", hl.dsp.submap("reset"))
+  bind({ "catchall", "ESCAPE" }, hl.dsp.submap("reset"))
 end)

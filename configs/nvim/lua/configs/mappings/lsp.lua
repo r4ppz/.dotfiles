@@ -24,7 +24,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
       desc = "Rename Symbol",
     })
 
-    map("n", "gr", function()
+    map("n", { "gr", "@" }, function()
       require("trouble").toggle({
         mode = "lsp_references",
         source = "lsp.references",
@@ -151,8 +151,14 @@ end, {
 })
 
 map("n", { "<leader>ls", "gs" }, function()
+  local outline = require("outline")
+  if not outline.is_open() and not outline.has_provider() then
+    vim.notify("No outline provider for this buffer", vim.log.levels.WARN)
+    return
+  end
+
   require("utils.window").toggle_panel(function()
-    require("outline").toggle()
+    outline.toggle()
   end, "Outline")
 end, { desc = "Toggle Outline Symbol" })
 

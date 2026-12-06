@@ -137,6 +137,8 @@ end, {
   desc = "Clear highlights, redraw, clear cmdline and multicursor",
 })
 
+map("n", "!", ":!", { desc = "Run shell command" })
+
 --------------------------------------------------------
 -- Weird remaps ?!?
 
@@ -189,10 +191,10 @@ map("i", "<S-Right>", "<C-o>E<C-o>a", {
 })
 
 -- Jump last and first char of the line
-map({ "n", "v" }, { "!", "gh" }, "0", {
+map({ "n", "v" }, "gh", "0", {
   desc = "Jump to absolute first character of the line",
 })
-map({ "n", "v" }, { "@", "gl" }, "$", {
+map({ "n", "v" }, "gl", "$", {
   desc = "Jump to absolute last character of line",
 })
 map({ "n", "v" }, { "g<Left>", "H", "<C-S-Left>" }, "^", {

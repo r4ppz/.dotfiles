@@ -14,7 +14,7 @@ hl.window_rule({
 hl.window_rule({
   name = "Belongs to special*med*a",
   match = {
-    initial_class = "(?i).*(music|facebook|discord|reddit|youtube).*",
+    initial_class = "(?i).*(music|facebook|discord|reddit|youtube|brave-mail\\.google|concord).*",
   },
   workspace = wsrule.sws_names.media,
 })
@@ -97,7 +97,6 @@ hl.window_rule({
     initial_title = "(?i).*(Rename|Move|File Operation Progress).*",
   },
   size = monitor.scaled_size(18, 12),
-  stay_focused = true,
   float = true,
 })
 
@@ -154,7 +153,7 @@ hl.window_rule({
 hl.window_rule({
   name = "just float dont pin",
   match = {
-    title = "Select what to share|Cloudflare One Client",
+    title = "Select what to share|Cloudflare One Client|Qalculate!",
   },
   float = true,
   center = true,

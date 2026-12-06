@@ -50,6 +50,7 @@ return {
           if vim.wo[winid].winbar == "%{%v:lua.dropbar()%}" then
             vim.wo[winid].winbar = ""
           end
+          vim.opt_local.foldcolumn = "0"
         end,
       },
 

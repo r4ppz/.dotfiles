@@ -25,6 +25,7 @@ hl.config({
     fullscreen_on_one_column = true,
     direction = "right",
     column_width = 0.7,
+    focus_fit_method = 0,
   },
 })
 

@@ -33,6 +33,22 @@ return {
         width = 0.45,
       },
 
+      mappings = {
+        close = {
+          callback = function()
+            local chat = require("CopilotChat")
+            local win = chat.chat and chat.chat.winnr
+            if win and vim.api.nvim_win_is_valid(win) and #vim.api.nvim_tabpage_list_wins(0) == 1 then
+              vim.cmd("botright new")
+              vim.opt_local.foldcolumn = vim.go.foldcolumn
+              vim.opt_local.foldmethod = vim.go.foldmethod
+              vim.opt_local.foldexpr = vim.go.foldexpr
+            end
+            chat.close()
+          end,
+        },
+      },
+
       headers = {
         user = " r4ppz",
         assistant = "󱚝  Vix",

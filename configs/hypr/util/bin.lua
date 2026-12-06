@@ -1,6 +1,6 @@
 local M = {}
 
-M.apps = {
+M.app = {
   terminal = "kitty",
   browser = "brave-origin",
   browser_school = "helium",
@@ -20,7 +20,7 @@ M.apps = {
   speedtest = "cloudflare-speed-cli",
 }
 
-M.scripts = {
+M.script = {
   launcher = "$DOTFILES/configs/rofi/launcher/launcher.sh",
   powermenu = "$DOTFILES/configs/rofi/powermenu/powermenu.sh",
   websearch = "$DOTFILES/configs/rofi/websearch/websearch.sh",
@@ -29,7 +29,7 @@ M.scripts = {
   mediactl = "$DOTFILES/scripts/bin/mediactl.sh",
 }
 
-M.websites = {
+M.website = {
   -- ai shit
   gemini = "https://gemini.google.com/app",
   google_search = "https://www.google.com/search?udm=50&aep=11",
@@ -44,7 +44,6 @@ M.websites = {
   perplexity = "https://www.perplexity.ai",
   deepseek = "https://chat.deepseek.com",
   huggingface = "https://huggingface.co/chat",
-  kimi = "https://www.kimi.com",
   meta = "https://www.meta.ai",
   zai = "https://chat.z.ai",
   lumo = "https://lumo.proton.me",

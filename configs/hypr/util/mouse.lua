@@ -78,7 +78,7 @@ end
 
 --- Hide cursor and move to bottom left
 function M.hide()
-  hl.config({ ["cursor.invisible"] = true })
+  -- hl.config({ ["cursor.invisible"] = true })
   local monitor = hl.get_active_monitor()
   if monitor then
     hl.dispatch(hl.dsp.cursor.move({
@@ -90,7 +90,7 @@ end
 
 -- Unhide cursor and center it
 function M.center()
-  hl.config({ ["cursor.invisible"] = false })
+  -- hl.config({ ["cursor.invisible"] = false })
   local monitor = hl.get_active_monitor()
   if monitor then
     hl.dispatch(hl.dsp.cursor.move({

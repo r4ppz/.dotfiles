@@ -66,18 +66,28 @@ map(
 ---------------------------------------------------------------------
 -- Terminal management
 
-local function map_close_terminal(config, extra_key)
-  local map_local = vim.keymap.set
-  -- Default
-  map_local("t", "<M-q>", function()
-    require("nvchad.term").toggle(config)
-  end, { buffer = 0 })
+local function term_buf(id)
+  for _, opts in pairs(vim.g.nvchad_terms or {}) do
+    if opts.id == id and vim.api.nvim_buf_is_valid(opts.buf) then
+      return opts.buf
+    end
+  end
+end
 
-  -- Optionally add an extra close key
+local function map_close_terminal(config, extra_key)
+  local buf = term_buf(config.id)
+  if not buf or vim.fn.bufwinid(buf) == -1 then
+    return
+  end
+
+  local close = function()
+    require("nvchad.term").toggle(config)
+  end
+
+  vim.keymap.set("t", "<M-q>", close, { buffer = buf })
+
   if extra_key then
-    map_local("t", extra_key, function()
-      require("nvchad.term").toggle(config)
-    end, { buffer = 0 })
+    vim.keymap.set("t", extra_key, close, { buffer = buf })
   end
 end
 
