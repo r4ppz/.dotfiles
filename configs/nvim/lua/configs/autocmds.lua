@@ -1,6 +1,7 @@
 local mygroup = vim.api.nvim_create_augroup("smh", { clear = true })
 local autocmd = vim.api.nvim_create_autocmd
 local map = vim.keymap.set
+local window = require("utils.window")
 
 autocmd({
   "BufEnter",
@@ -59,13 +60,20 @@ autocmd("FileType", {
 
 autocmd("TermOpen", {
   group = mygroup,
-  desc = "Keep the state of snacks lazygit (toggleble)",
+  desc = "Terminal mappings",
   pattern = "*",
   callback = function()
     local term_title = vim.b.term_title
     if term_title and (term_title:match("lazygit") or term_title:match("lazydocker")) then
       map("t", { "<M-g>", "q" }, "<cmd>close<cr>", { buffer = true })
     end
+
+    map("n", "gf", function()
+      window.goto_file_from_term(false)
+    end, { buffer = true, desc = "Open file under cursor in main window" })
+    map("n", "gF", function()
+      window.goto_file_from_term(true)
+    end, { buffer = true, desc = "Open file under cursor at line in main window" })
   end,
 })
 

@@ -322,4 +322,26 @@ function M.lsp_rename()
   vim.lsp.buf.rename()
 end
 
+--- Open the file under the cursor of a terminal buffer in the main window.
+function M.goto_file_from_term(jump)
+  local fname = vim.fn.expand("<cfile>")
+  if fname == "" then
+    return
+  end
+
+  local win = vim.api.nvim_get_current_win()
+  local is_float = vim.api.nvim_win_get_config(win).relative ~= ""
+  local line = jump and tonumber(vim.fn.expand("<cWORD>"):match(":(%d+)"))
+
+  M.focus_main()
+  vim.cmd.edit({ fname })
+  if line then
+    vim.api.nvim_win_set_cursor(0, { math.min(line, vim.api.nvim_buf_line_count(0)), 0 })
+  end
+
+  if is_float and vim.api.nvim_get_current_win() ~= win then
+    vim.api.nvim_win_close(win, true)
+  end
+end
+
 return M
