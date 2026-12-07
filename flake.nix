@@ -76,16 +76,16 @@
                   doCheck = false;
                 });
 
-                # https://github.com/chojs23/concord/releases/tag/v2.7.3
+                # https://github.com/chojs23/concord/releases/tag/v2.7.4
                 concord-tui = prev.concord-tui.overrideAttrs (old: rec {
-                  version = "2.7.3";
+                  version = "2.7.4";
                   src = prev.fetchFromGitHub {
                     owner = "chojs23";
                     repo = "concord";
                     tag = "v${version}";
-                    hash = "sha256-L1XCh+JZlfXHpitbmLb2pVsKcIbBv0aj+7+l1WR6SA8=";
+                    hash = "sha256-h43tsdw/ceF8jyxcEcunA2X0rX8cZgl8m0BBhebJ+dI=";
                   };
-                  cargoHash = "sha256-OmMzKBdmXdvRcU4PPsiyFL8dAYnxODZ+SIYWyaUV9Uc=";
+                  cargoHash = "sha256-3FWnefWJtV1LRyuAFlFg7tIlp3Ntv8VGfi6zYQ9Y4do=";
                   doCheck = false;
                   nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [
                     prev.git

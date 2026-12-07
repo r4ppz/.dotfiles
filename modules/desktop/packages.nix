@@ -31,6 +31,7 @@
     vlc
     imv
     mpv
+    qalculate-gtk
 
     # Layers
     rofi

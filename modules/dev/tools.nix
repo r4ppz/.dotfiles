@@ -18,6 +18,7 @@
     witr
     lazydocker
 
+    iamb
     curl
     wget
     openssl
