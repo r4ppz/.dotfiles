@@ -3,7 +3,6 @@ local function toggle_grug_far(resolve_prefills, goto_input)
     require("utils.window").toggle_panel(function()
       local gf = require("grug-far")
       local name = "grug-far-main"
-      local prefills = resolve_prefills and resolve_prefills()
 
       local inst
       if gf.has_instance(name) then
@@ -15,18 +14,19 @@ local function toggle_grug_far(resolve_prefills, goto_input)
           inst:hide()
           return
         end
+        -- Prefills are for creation only; re-opening preserves typed input.
         inst:open()
-        if prefills then
-          inst:update_input_values(prefills, true)
-        end
       else
-        inst = gf.open({ instanceName = name, prefills = prefills or {} })
+        inst = gf.open({
+          instanceName = name,
+          prefills = resolve_prefills and resolve_prefills() or {},
+        })
         if not inst then
           return
         end
       end
 
-      if goto_input and inst then
+      if goto_input then
         inst:when_ready(function()
           inst:goto_input(goto_input)
         end)
@@ -38,29 +38,6 @@ end
 return {
   "MagicDuck/grug-far.nvim",
   dev = true,
-  init = function()
-    vim.api.nvim_create_autocmd("FileType", {
-      pattern = "grug-far",
-      callback = function()
-        vim.bo.buflisted = false
-        vim.keymap.set("n", "<c-j>", "<c-n>", {
-          buffer = true,
-          remap = true,
-          desc = "Grug Far: next location",
-        })
-        vim.keymap.set("n", "<c-k>", "<c-p>", {
-          buffer = true,
-          remap = true,
-          desc = "Grug Far: prev location",
-        })
-        vim.keymap.set("n", "o", "<enter>", {
-          buffer = true,
-          remap = true,
-          desc = "Grug Far: goto location",
-        })
-      end,
-    })
-  end,
   opts = {
     centerOnNavigation = false,
     startInInsertMode = false,
@@ -82,14 +59,56 @@ return {
       ["astgrep-rules"] = { placeholders = { enabled = false } },
     },
     keymaps = {
-      applyNext = { n = "<localleader><j>" },
-      applyPrev = { n = "<localleader><k>" },
+      applyNext = { n = "<localleader>j" },
+      applyPrev = { n = "<localleader>k" },
       openNextLocation = { n = "<c-n>" },
       openPrevLocation = { n = "<c-p>" },
-      close = { n = "q" },
+      close = false,
     },
   },
+  config = function(_, opts)
+    require("grug-far").setup(opts)
+
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = "grug-far",
+      callback = function(ev)
+        local map = vim.keymap.set
+
+        local buf = ev.buf
+        vim.bo[buf].buflisted = false
+
+        map("n", "<c-j>", "<c-n>", {
+          buffer = buf,
+          remap = true,
+          desc = "Grug Far: next location",
+        })
+        map("n", "<c-k>", "<c-p>", {
+          buffer = buf,
+          remap = true,
+          desc = "Grug Far: prev location",
+        })
+        map("n", "o", "<enter>", {
+          buffer = buf,
+          remap = true,
+          desc = "Grug Far: goto location",
+        })
+        -- grug-far's `close` deletes the buffer and kills the instance; q only hides.
+        map("n", "q", function()
+          require("grug-far").hide_instance(buf)
+        end, {
+          buffer = buf,
+          desc = "Grug Far: hide panel (keep instance)",
+        })
+      end,
+    })
+  end,
   keys = {
+    {
+      "@",
+      toggle_grug_far(),
+      mode = { "v", "n" },
+      desc = "Grug Far (global)",
+    },
     {
       "<M-r>",
       toggle_grug_far(),
@@ -135,13 +154,15 @@ return {
     {
       "<leader>rc",
       function()
-        local inst = require("grug-far").get_instance("grug-far-main")
-        if inst then
-          inst:close()
+        local gf = require("grug-far")
+        if gf.has_instance("grug-far-main") then
+          pcall(function()
+            gf.get_instance("grug-far-main"):close()
+          end)
         end
       end,
       mode = { "n", "v" },
-      desc = "Grug Far (close)",
+      desc = "Grug Far (destroy instance)",
     },
   },
 }

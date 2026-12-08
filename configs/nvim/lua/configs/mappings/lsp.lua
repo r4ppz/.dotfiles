@@ -24,7 +24,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
       desc = "Rename Symbol",
     })
 
-    map("n", { "gr", "@" }, function()
+    map("n", "gr", function()
       require("trouble").toggle({
         mode = "lsp_references",
         source = "lsp.references",
