@@ -2,9 +2,10 @@
 {
   home.packages = with pkgs; [
     neovim
-    kitty
     tmux
     yazi
+    kitty
+    wezterm
 
     opencode
     pi-coding-agent

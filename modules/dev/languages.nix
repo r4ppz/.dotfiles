@@ -21,13 +21,19 @@
       ]
     ))
 
+    (luajit.withPackages (
+      ps: with ps; [
+        luarocks
+        tiktoken_core
+      ]
+    ))
+
     # compilers/runtimes
     nodejs
     bun
     go
     gcc
     zig
-    luajit
     rustc
 
     # package managers
@@ -41,7 +47,6 @@
 
     # libs
     lombok
-    luajitPackages.tiktoken_core
     tree-sitter
 
     # debug
