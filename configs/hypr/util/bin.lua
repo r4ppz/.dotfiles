@@ -79,6 +79,7 @@ M.website = {
   noggle = "https://noogle.dev",
   channel_status = "https://status.nixos.org",
   nixpkg_traker = "https://nixpkgs-tracker.ocfox.me",
+  nixpkg_github = "https://github.com/NixOS/nixpkgs",
 
   picoctf = "https://learn.cylabacademy.org/dashboard",
 

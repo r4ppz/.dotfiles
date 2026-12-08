@@ -33,6 +33,18 @@ bind("ALT + SHIFT + TAB", function()
   end
 end)
 
+bind("SUPER + J", function()
+  if ws.get_layout() == "scrolling" then
+    hl.dispatch(hl.dsp.layout("focus l"))
+  end
+end)
+
+bind("SUPER + K", function()
+  if ws.get_layout() == "scrolling" then
+    hl.dispatch(hl.dsp.layout("focus r"))
+  end
+end)
+
 -- Fullscreen
 bind("SUPER + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 bind(
@@ -60,6 +72,11 @@ hl.define_submap("Window", function()
   bind({ "RIGHT", "L" }, submap.exec_once(hl.dsp.focus({ direction = "r" })))
   bind({ "UP", "K" }, submap.exec_once(hl.dsp.focus({ direction = "u" })))
   bind({ "DOWN", "J" }, submap.exec_once(hl.dsp.focus({ direction = "d" })))
+
+  bind({ "SUPER + LEFT", "SUPER + H" }, hl.dsp.focus({ direction = "l" }))
+  bind({ "SUPER + RIGHT", "SUPER + L" }, hl.dsp.focus({ direction = "r" }))
+  bind({ "SUPER + UP", "SUPER + K" }, hl.dsp.focus({ direction = "u" }))
+  bind({ "SUPER + DOWN", "SUPER + J" }, hl.dsp.focus({ direction = "d" }))
 
   bind("SHIFT + Q", submap.exec_once(hl.dsp.window.kill()))
   bind("C", submap.exec_once(hl.dsp.window.center()))
@@ -101,19 +118,36 @@ hl.define_submap("Window", function()
   }, hl.dsp.window.move({ direction = "d" }), { repeating = true })
 
   bind({ "catchall", "ESCAPE" }, hl.dsp.submap("reset"))
-end)
 
-bind("SUPER + R", function()
-  submap.enter("resize", false)
-end)
+  -- Nested submap
 
-hl.define_submap("resize", function()
-  local step = 20
+  bind({ "SUPER + R", "R" }, function()
+    submap.enter("Resize", false)
+  end)
 
-  bind({ "right", "l" }, hl.dsp.window.resize({ x = step, y = 0, relative = true }), { repeating = true })
-  bind({ "left", "h" }, hl.dsp.window.resize({ x = -step, y = 0, relative = true }), { repeating = true })
-  bind({ "up", "k" }, hl.dsp.window.resize({ x = 0, y = -step, relative = true }), { repeating = true })
-  bind({ "down", "j" }, hl.dsp.window.resize({ x = 0, y = step, relative = true }), { repeating = true })
+  hl.define_submap("Resize", function()
+    local step = 20
 
-  bind({ "catchall", "ESCAPE" }, hl.dsp.submap("reset"))
+    bind({
+      "RIGHT",
+      "l",
+    }, hl.dsp.window.resize({ x = step, y = 0, relative = true }), { repeating = true })
+
+    bind({
+      "left",
+      "H",
+    }, hl.dsp.window.resize({ x = -step, y = 0, relative = true }), { repeating = true })
+
+    bind({
+      "UP",
+      "K",
+    }, hl.dsp.window.resize({ x = 0, y = -step, relative = true }), { repeating = true })
+
+    bind({
+      "DOWN",
+      "J",
+    }, hl.dsp.window.resize({ x = 0, y = step, relative = true }), { repeating = true })
+
+    bind({ "catchall", "ESCAPE" }, hl.dsp.submap("reset"))
+  end)
 end)

@@ -47,7 +47,9 @@ hl.workspace_rule({
   },
   layout = "scrolling",
   layout_opts = {
-    column_width = 1, -- this isnt working but I wish it did
+    -- These are not working, but I wish they were
+    column_width = 1,
+    focus_fit_method = 0,
   },
 })
 

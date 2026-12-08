@@ -1,5 +1,6 @@
 local bin = require("util.bin")
 local submap = require("util.submap")
+local process = require("util.process")
 local bind = require("util.bind")
 
 bind({
@@ -13,7 +14,6 @@ bind({
 }, hl.dsp.exec_cmd(bin.script.websearch))
 
 bind("SUPER + E", hl.dsp.exec_cmd(bin.app.filemanager_gui))
-bind("SUPER + L", hl.dsp.exec_cmd(bin.app.lockscreen))
 bind("SUPER + N", hl.dsp.exec_cmd(bin.app.notifpanel))
 
 bind(
@@ -27,26 +27,22 @@ bind(
 ]])
 )
 
-bind("SUPER + SHIFT + RETURN", hl.dsp.exec_cmd(bin.app.terminal .. " -e zsh -lic 't'", { tag = "+mainTmux" }))
-bind("SUPER + SHIFT + D", hl.dsp.exec_cmd(bin.app.terminal .. " -e --class concord zsh -lic 'concord'"))
-bind(
-  "SUPER + SHIFT + E",
-  hl.dsp.exec_cmd(bin.app.terminal .. " -e --class filemanager_tui " .. bin.app.filemanager_tui)
-)
-bind("SUPER + SHIFT + V", hl.dsp.exec_cmd(bin.app.terminal .. " -d ~/.dotfiles --class dotfiles " .. bin.app.editor))
+bind("SUPER + SHIFT + RETURN", hl.dsp.exec_cmd(process.term_shell("t"), { tag = "+mainTmux" }))
+bind("SUPER + SHIFT + M", hl.dsp.exec_cmd(process.term_shell("cd ~/Music/Better/; f; exec zsh -i"), { tag = "+media" }))
+bind("SUPER + SHIFT + D", hl.dsp.exec_cmd(process.term_shell("concord"), { tag = "+media" }))
+bind("SUPER + SHIFT + E", hl.dsp.exec_cmd(process.term_shell(bin.app.filemanager_tui)))
+
+local temp_chat = " pi --no-session --no-tools --no-skills "
 
 bind(
   "ALT + SHIFT + E",
   hl.dsp.exec_cmd(
-    bin.app.terminal
-      .. " -e zsh -lic 'exec pi --no-tools --no-session \"explain this in simple words, do not use analogies:\n$(wl-paste -n)\"'",
-    { tag = "+pi" }
+    process.term_shell(temp_chat .. ' "explain this in simple words, do not use analogies:\n$(wl-paste -n)" '),
+    { tag = "+PI" }
   )
 )
-bind(
-  "ALT + SHIFT + C",
-  hl.dsp.exec_cmd(bin.app.terminal .. " -e zsh -lic 'exec pi --no-session --no-tools'", { tag = "+pi" })
-)
+
+bind("ALT + SHIFT + C", hl.dsp.exec_cmd(process.term_shell(temp_chat), { tag = "+PI" }))
 
 -- Submaps
 
@@ -71,26 +67,10 @@ hl.define_submap("Applications", "reset", function()
   bind({ "SUPER + C", "C" }, hl.dsp.exec_cmd(bin.app.calendar))
 
   -- TUI apps
-  bind({
-    "SUPER + T",
-    "T",
-  }, hl.dsp.exec_cmd(bin.app.terminal .. " -e --class taskmanager " .. bin.app.taskmanager))
-
-  bind({
-    "SUPER + N",
-    "N",
-  }, hl.dsp.exec_cmd(bin.app.terminal .. " -e --class network " .. bin.app.network))
-
-  bind({
-    "SUPER + B",
-    "B",
-  }, hl.dsp.exec_cmd(bin.app.terminal .. " -e --class bluetooth " .. bin.app.bluetooth))
-
-  bind({
-    "SUPER + S",
-    "S",
-  }, hl.dsp.exec_cmd(bin.app.terminal .. " -e --class speedtest " .. bin.app.speedtest))
-
+  bind({ "SUPER + T", "T" }, hl.dsp.exec_cmd(process.term_shell(bin.app.taskmanager), { tag = "+TUI" }))
+  bind({ "SUPER + N", "N" }, hl.dsp.exec_cmd(process.term_shell(bin.app.network), { tag = "+TUI" }))
+  bind({ "SUPER + B", "B" }, hl.dsp.exec_cmd(process.term_shell(bin.app.bluetooth), { tag = "+TUI" }))
+  bind({ "SUPER + S", "S" }, hl.dsp.exec_cmd(process.term_shell(bin.app.speedtest), { tag = "+TUI" }))
   bind({ "catchall", "ESCAPE" }, hl.dsp.submap("reset"))
 end)
 
@@ -145,7 +125,7 @@ hl.define_submap("Dev Tools", "reset", function()
 
   -- Nested submap
 
-  bind("SUPER + N", function()
+  bind({ "SUPER + N", "N" }, function()
     submap.enter("Nix", true)
   end)
 
@@ -156,6 +136,7 @@ hl.define_submap("Dev Tools", "reset", function()
     submap.bind_site(bin.app.browser, "W", bin.website.nixos_wiki)
     submap.bind_site(bin.app.browser, "S", bin.website.channel_status)
     submap.bind_site(bin.app.browser, "T", bin.website.nixpkg_traker)
+    submap.bind_site(bin.app.browser, "G", bin.website.nixpkg_github)
 
     bind({ "catchall", "ESCAPE" }, hl.dsp.submap("reset"))
   end)

@@ -1,4 +1,10 @@
+local bin = require("util.bin")
+
 local M = {}
+
+function M.term_shell(cmd)
+  return bin.app.terminal .. " zsh -lic " .. M.shell_quote(cmd)
+end
 
 function M.run(cmd)
   hl.dispatch(hl.dsp.exec_cmd(cmd))

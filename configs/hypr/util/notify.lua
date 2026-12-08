@@ -40,4 +40,13 @@ function M.send(summary, body, config)
   hl.exec_cmd(final_cmd)
 end
 
+function M.test(msg)
+  M.send("Testing", msg or nil, {
+    timeout = 3000,
+    app_name = "Hyprland",
+    icon = "dialog-error",
+    transient = true,
+  })
+end
+
 return M

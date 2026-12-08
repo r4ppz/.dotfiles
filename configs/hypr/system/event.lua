@@ -1,4 +1,5 @@
 local monitor = require("system.monitor")
+local notif = require("util.notify")
 
 hl.on("hyprland.start", function()
   monitor.apply_config()
@@ -21,4 +22,13 @@ hl.on("monitor.removed", function(m)
   if m.name == monitor.external then
     monitor.apply_config()
   end
+end)
+
+hl.on("config.reloaded", function()
+  notif.send("Config Reloaded", nil, {
+    timeout = 1500,
+    app_name = "Hyprland",
+    icon = "dialog-information",
+    transient = true,
+  })
 end)

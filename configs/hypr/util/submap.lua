@@ -23,10 +23,11 @@ function M.enter(display_name, use_timer, timeout)
     start_timer(timeout)
   end
 
+  -- keybinds.submap event maybe?
   if zen.is_zen() then
     notif.send("Submap", display_name, {
       timeout = 1000,
-      app_name = "Submap",
+      app_name = "Hyprland Submap",
       icon = "dialog-information",
       transient = true,
     })

@@ -5,7 +5,24 @@ local zen = require("util.zen")
 local zoom = require("util.zoom")
 local record = require("util.record")
 local mouse = require("util.mouse")
+local process = require("util.process")
+local notif = require("util.notify")
 local bind = require("util.bind")
+
+-- Reload config
+bind("SUPER + R", function()
+  -- catch type errs(not runtime), unused var etc.
+  if process.run_ok("lua-language-server --check $DOTFILES/configs/hypr --checklevel=Hint", 5) then
+    hl.dispatch(hl.dsp.reload_config())
+  else
+    notif.send("Config Reload Failed", nil, {
+      timeout = 1500,
+      app_name = "Hyprland",
+      icon = "dialog-error",
+      transient = true,
+    })
+  end
+end)
 
 -- Power menu
 bind({

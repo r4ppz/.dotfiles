@@ -14,7 +14,15 @@ hl.window_rule({
 hl.window_rule({
   name = "Belongs to special*med*a",
   match = {
-    initial_class = "(?i).*(music|facebook|discord|reddit|youtube|brave-mail\\.google|concord).*",
+    initial_class = "(?i).*(music|facebook|discord|reddit|youtube|brave-mail\\.google).*",
+  },
+  workspace = wsrule.sws_names.media,
+})
+
+hl.window_rule({
+  name = "Belongs to special*med*a (tag)",
+  match = {
+    tag = "media",
   },
   workspace = wsrule.sws_names.media,
 })
@@ -110,8 +118,10 @@ hl.window_rule({
 })
 
 hl.window_rule({
-  name = "smt managers",
-  match = { initial_class = "taskmanager|network|bluetooth|speedtest" },
+  name = "smt TUI managers (tag)",
+  match = {
+    tag = "TUI",
+  },
   size = monitor.scaled_size(60, 70),
   pin = true,
   float = true,
@@ -143,7 +153,7 @@ hl.window_rule({
 
 hl.window_rule({
   name = "tempai using a tag",
-  match = { tag = "pi" },
+  match = { tag = "PI" },
   size = monitor.scaled_size(40, 55),
   pin = true,
   float = true,

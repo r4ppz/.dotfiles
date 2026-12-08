@@ -15,14 +15,14 @@ bind({
   "Page_Up",
   "SUPER + mouse_up",
   "SUPER + COMMA",
-  "SUPER + J",
+  "SUPER + H",
 }, hl.dsp.focus({ workspace = "e-1" }))
 
 bind({
   "Page_Down",
   "SUPER + mouse_down",
   "SUPER + PERIOD",
-  "SUPER + K",
+  "SUPER + L",
 }, hl.dsp.focus({ workspace = "e+1" }))
 
 -- Switch workspaces
