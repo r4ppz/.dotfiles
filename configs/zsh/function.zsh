@@ -1,3 +1,16 @@
+mkfile() {
+  if (($# == 0)); then
+    printf 'Usage: mkfile <file> [...]\n' >&2
+    return 1
+  fi
+
+  local file
+  for file in "$@"; do
+    mkdir -p -- "$(dirname -- "$file")" || return
+    touch -- "$file" || return
+  done
+}
+
 nxs() {
   nix shell "nixpkgs#$1"
 }

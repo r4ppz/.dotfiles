@@ -40,6 +40,7 @@ typeset -gA PROC_MAP=(
   nix NIX
   man MAN
   iamb MATX
+  clx CLX
 )
 
 typeset -gA DIR_MAP=(
