@@ -6,7 +6,7 @@ _This is the result of hundreds of hours in front of my computer._
 
 ![something](assets/screenshot_2026-11-10_19-08-59.png)
 
-![neovim](assets/screenshot_2026-11-20_21-27-40.png)
+![neovim](assets/screenshot_2026-12-10_20-29-24.png)
 
 ### Stack
 
