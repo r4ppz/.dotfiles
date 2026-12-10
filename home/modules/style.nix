@@ -41,6 +41,22 @@ let
   };
 in
 {
+  home.packages = with pkgs; [
+    nwg-look
+    libsForQt5.qtstyleplugin-kvantum
+    kdePackages.qtstyleplugin-kvantum
+    glib
+    nerd-fonts.jetbrains-mono
+    noto-fonts
+    inter
+    liberation_ttf
+    carlito
+    caladea
+    corefonts
+    noto-fonts-cjk-sans
+    noto-fonts-color-emoji
+  ];
+
   dconf.settings = {
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";
@@ -49,13 +65,6 @@ in
       gtk-key-theme = "Emacs";
     };
   };
-
-  home.packages = with pkgs; [
-    nwg-look
-    libsForQt5.qtstyleplugin-kvantum
-    kdePackages.qtstyleplugin-kvantum
-    glib
-  ];
 
   qt = {
     enable = true;
@@ -113,4 +122,28 @@ in
     themes = [ gruvboxKvantum ];
     settings.General.theme = "Gruvbox-Dark-Blue";
   };
+
+  home.pointerCursor = {
+    enable = true;
+    gtk.enable = true;
+    package = pkgs.hackneyed;
+    name = "Hackneyed";
+    size = 24;
+  };
+
+  fonts.fontconfig = {
+    enable = true;
+
+    antialiasing = true;
+    hinting = "full";
+    subpixelRendering = "none";
+
+    defaultFonts = {
+      serif = [ "Noto Serif" ];
+      sansSerif = [ "Noto Sans" ];
+      monospace = [ "JetBrainsMono Nerd Font Mono" ];
+      emoji = [ "Noto Color Emoji" ];
+    };
+  };
+
 }

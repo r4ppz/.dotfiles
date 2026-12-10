@@ -16,6 +16,15 @@ in
     hyprsunset = {
       enable = true;
     };
+
+    ssh-agent = {
+      enable = true;
+    };
+
+    blueman-applet = {
+      enable = true;
+      systemdTargets = [ "hyprland-session.target" ];
+    };
   };
 
   systemd.user.services.hyprpolkitagent = {
@@ -34,17 +43,6 @@ in
   wayland.windowManager.hyprland = {
     enable = false; # see modules/home/links.nix:17
     systemd.enable = true;
-  };
-
-  services = {
-    ssh-agent = {
-      enable = true;
-    };
-
-    blueman-applet = {
-      enable = true;
-      systemdTargets = [ "hyprland-session.target" ];
-    };
   };
 
   systemd.user.services = {

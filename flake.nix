@@ -32,82 +32,66 @@
       ...
     }@inputs:
     let
-      username = "r4ppz";
-      hostname = "nixos";
-      dotfilesPath = "/home/${username}/.dotfiles";
       systems = [ "x86_64-linux" ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
+
+      mkHost =
+        {
+          hostname,
+          username,
+          hostConfig,
+          homeConfig,
+        }:
+        let
+          dotfilesPath = "/home/${username}/.dotfiles";
+        in
+        nixpkgs.lib.nixosSystem {
+          specialArgs = {
+            inherit
+              inputs
+              username
+              dotfilesPath
+              hostname
+              ;
+          };
+          modules = [
+            hostConfig
+            home-manager.nixosModules.home-manager
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = {
+                  configDir = ./configs;
+                  scriptDir = ./scripts;
+                  inherit
+                    inputs
+                    username
+                    dotfilesPath
+                    hostname
+                    ;
+                };
+                users.${username} = homeConfig;
+              };
+            }
+          ];
+        };
     in
     {
-      nixosConfigurations.${hostname} = nixpkgs.lib.nixosSystem {
-        specialArgs = {
-          inherit
-            inputs
-            username
-            dotfilesPath
-            hostname
-            ;
+      nixosConfigurations = {
+        r4ppz-laptop = mkHost {
+          hostname = "r4ppz-laptop";
+          username = "r4ppz";
+          hostConfig = ./system/hosts/r4ppz/configuration.nix;
+          homeConfig = ./home/r4ppz.nix;
         };
-        modules = [
-          {
-            nixpkgs.overlays = [
-              helium-browser.overlays.default
-              neovim-nightly-overlay.overlays.default
 
-              (final: prev: {
-                waybar = prev.waybar.overrideAttrs (old: {
-                  doCheck = false;
-                  mesonFlags = (old.mesonFlags or [ ]) ++ [ "-Dtests=disabled" ];
-                });
-
-                # https://github.com/bugzmanov/bookokrat/releases/tag/v0.3.14
-                bookokrat = bookokrat.packages.${prev.stdenv.hostPlatform.system}.default.overrideAttrs (old: rec {
-                  version = "0.3.14";
-                  src = prev.fetchFromGitHub {
-                    owner = "bugzmanov";
-                    repo = "bookokrat";
-                    tag = "v${version}";
-                    hash = "sha256-mnP7GChMKEvCGV+Gb0X8twx4w/IDChOtcLZBbrCDMJQ=";
-                  };
-                  doCheck = false;
-                });
-
-                # https://github.com/chojs23/concord/releases/tag/v2.7.4
-                concord-tui = prev.concord-tui.overrideAttrs (old: rec {
-                  version = "2.7.4";
-                  src = prev.fetchFromGitHub {
-                    owner = "chojs23";
-                    repo = "concord";
-                    tag = "v${version}";
-                    hash = "sha256-h43tsdw/ceF8jyxcEcunA2X0rX8cZgl8m0BBhebJ+dI=";
-                  };
-                  cargoHash = "sha256-3FWnefWJtV1LRyuAFlFg7tIlp3Ntv8VGfi6zYQ9Y4do=";
-                  doCheck = false;
-                  nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [
-                    prev.git
-                    prev.cmake
-                  ];
-                });
-              })
-            ];
-          }
-
-          ./nixos/configuration.nix
-
-          home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              extraSpecialArgs = {
-                configDir = ./configs;
-                scriptDir = ./scripts;
-                inherit inputs username dotfilesPath;
-              };
-              users.${username} = ./home.nix;
-            };
-          }
-        ];
+        # second-host = mkHost {
+        #   hostname = "second-host";
+        #   username = "other-user";
+        #   hostConfig = ./system/hosts/second-host/configuration.nix;
+        #   homeConfig = ./home/other-user.nix;
+        # };
       };
 
       devShells = forAllSystems (

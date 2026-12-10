@@ -1,10 +1,10 @@
 { username, ... }:
+
+# Ill make this folder based later maybe?
+
 {
   imports = [
-    ./modules/styling
-    ./modules/desktop
-    ./modules/dev
-    ./modules/home
+    ./modules/default.nix
   ];
 
   home = {
