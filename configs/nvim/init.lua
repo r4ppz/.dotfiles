@@ -3,6 +3,10 @@ vim.g.base46_cache = vim.fn.stdpath("data") .. "/base46/"
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+-- temp for now
+---@diagnostic disable-next-line: duplicate-set-field
+vim.deprecate = function() end
+
 -- bootstrap lazy
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 

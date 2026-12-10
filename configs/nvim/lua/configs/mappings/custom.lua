@@ -207,14 +207,14 @@ map({ "n", "v" }, { "g<Right>", "L", "<C-S-Right>" }, "g_", {
 --------------------------------------------------------
 -- Disabled/Change defaults cause why not
 --------------------------------------------------------
+map({ "n", "v" }, "q", "<Nop>", { desc = "Disable recording macro (q)" })
+
 map("n", "<C-z>", "<nop>", { desc = "Disable suspend" })
 map("n", "ZZ", "<nop>", { desc = "Disable accidental save and quit (ZZ)" })
 map("n", "ZQ", "<nop>", { desc = "Disable accidental quit (ZQ)" })
 
 map({ "n", "v" }, "s", '"_s', { desc = "Substitute without yanking (visual)" })
 map({ "n", "v" }, "S", '"_S', { desc = "Substitute line without yanking (normal)" })
-
-map({ "n", "v" }, "q", "<Nop>", { desc = "Disable recording macro (q)" })
 
 map("n", "p", "]p", { desc = "Paste and adjust indent" })
 map("n", "P", "[p", { desc = "Paste before and adjust indent" })
