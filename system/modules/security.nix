@@ -3,7 +3,10 @@ _:
 {
   security = {
     rtkit.enable = true;
-    pam.services.login.enableGnomeKeyring = true;
+    pam.services = {
+      login.enableGnomeKeyring = true;
+      hyprlock.enableGnomeKeyring = true;
+    };
     polkit = {
       enable = true;
       extraConfig = ''

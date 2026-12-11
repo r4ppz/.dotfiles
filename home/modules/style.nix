@@ -41,21 +41,31 @@ let
   };
 in
 {
-  home.packages = with pkgs; [
-    nwg-look
-    libsForQt5.qtstyleplugin-kvantum
-    kdePackages.qtstyleplugin-kvantum
-    glib
-    nerd-fonts.jetbrains-mono
-    noto-fonts
-    inter
-    liberation_ttf
-    carlito
-    caladea
-    corefonts
-    noto-fonts-cjk-sans
-    noto-fonts-color-emoji
-  ];
+  home = {
+    packages = with pkgs; [
+      nwg-look
+      libsForQt5.qtstyleplugin-kvantum
+      kdePackages.qtstyleplugin-kvantum
+      glib
+      nerd-fonts.jetbrains-mono
+      noto-fonts
+      inter
+      liberation_ttf
+      carlito
+      caladea
+      corefonts
+      noto-fonts-cjk-sans
+      noto-fonts-color-emoji
+    ];
+
+    pointerCursor = {
+      enable = true;
+      gtk.enable = true;
+      package = pkgs.hackneyed;
+      name = "Hackneyed";
+      size = 24;
+    };
+  };
 
   dconf.settings = {
     "org/gnome/desktop/interface" = {
@@ -72,6 +82,12 @@ in
     style.name = "kvantum";
     qt5ctSettings = qtctAppearance;
     qt6ctSettings = qtctAppearance;
+
+    kvantum = {
+      enable = true;
+      themes = [ gruvboxKvantum ];
+      settings.General.theme = "Gruvbox-Dark-Blue";
+    };
   };
 
   gtk = {
@@ -117,20 +133,6 @@ in
       "${colloidGruvbox}/share/themes/Colloid-Dark-Gruvbox/gtk-4.0/gtk-dark.css";
   };
 
-  qt.kvantum = {
-    enable = true;
-    themes = [ gruvboxKvantum ];
-    settings.General.theme = "Gruvbox-Dark-Blue";
-  };
-
-  home.pointerCursor = {
-    enable = true;
-    gtk.enable = true;
-    package = pkgs.hackneyed;
-    name = "Hackneyed";
-    size = 24;
-  };
-
   fonts.fontconfig = {
     enable = true;
 
@@ -145,5 +147,4 @@ in
       emoji = [ "Noto Color Emoji" ];
     };
   };
-
 }

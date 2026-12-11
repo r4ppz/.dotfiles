@@ -38,7 +38,11 @@ return {
           callback = function()
             local chat = require("CopilotChat")
             local win = chat.chat and chat.chat.winnr
-            if win and vim.api.nvim_win_is_valid(win) and #vim.api.nvim_tabpage_list_wins(0) == 1 then
+            if
+              win
+              and vim.api.nvim_win_is_valid(win)
+              and #vim.api.nvim_tabpage_list_wins(0) == 1
+            then
               vim.cmd("botright new")
               vim.opt_local.foldcolumn = vim.go.foldcolumn
               vim.opt_local.foldmethod = vim.go.foldmethod
