@@ -1,7 +1,5 @@
 { username, ... }:
 
-# Ill make this folder based later maybe?
-
 {
   imports = [
     ./modules/default.nix

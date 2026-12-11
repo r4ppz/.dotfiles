@@ -79,11 +79,11 @@
     in
     {
       nixosConfigurations = {
-        r4ppz-laptop = mkHost {
-          hostname = "r4ppz-laptop";
+        acertop = mkHost {
+          hostname = "acertop";
           username = "r4ppz";
-          hostConfig = ./system/hosts/r4ppz/configuration.nix;
-          homeConfig = ./home/r4ppz.nix;
+          hostConfig = ./system/hosts/acertop/configuration.nix;
+          homeConfig = ./home/r4ppz/home.nix;
         };
 
         # second-host = mkHost {
