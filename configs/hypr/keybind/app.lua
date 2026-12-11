@@ -47,7 +47,7 @@ bind("ALT + SHIFT + C", hl.dsp.exec_cmd(process.term_shell(temp_chat), { tag = "
 -- Submaps
 
 bind("SUPER + SPACE", function()
-  M.enter("Applications", true)
+  submap.enter("Applications")
 end)
 
 hl.define_submap("Applications", "reset", function()
@@ -75,7 +75,7 @@ hl.define_submap("Applications", "reset", function()
 end)
 
 bind("SUPER + A", function()
-  submap.enter("AI Slop", true)
+  submap.enter("AI Slop")
 end)
 
 hl.define_submap("AI Slop", "reset", function()
@@ -100,7 +100,7 @@ hl.define_submap("AI Slop", "reset", function()
 end)
 
 bind("SUPER + D", function()
-  submap.enter("Dev Tools", true)
+  submap.enter("Dev Tools")
 end)
 
 hl.define_submap("Dev Tools", "reset", function()
@@ -126,7 +126,7 @@ hl.define_submap("Dev Tools", "reset", function()
   -- Nested submap
 
   bind({ "SUPER + N", "N" }, function()
-    submap.enter("Nix", true)
+    submap.enter("Nix")
   end)
 
   hl.define_submap("Nix", "reset", function()
@@ -145,7 +145,7 @@ hl.define_submap("Dev Tools", "reset", function()
 end)
 
 bind("SUPER + M", function()
-  submap.enter("Media", true)
+  submap.enter("Media")
 end)
 
 hl.define_submap("Media", "reset", function()
@@ -166,7 +166,7 @@ hl.define_submap("Media", "reset", function()
 end)
 
 bind("SUPER + S", function()
-  M.enter("School", true)
+  submap.enter("School")
 end)
 
 hl.define_submap("School", "reset", function()

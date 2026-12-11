@@ -110,9 +110,16 @@ return {
     event = "LspAttach",
     dev = true,
     opts = {
-      select_first = true, -- 90% of the time its the same location :/
+      -- 90% of the time its the same location :/
+      select_first = true,
+
       keymaps = {
         enter = { "<CR>", "o" },
+      },
+
+      window = {
+        width = 60,
+        height = 12,
       },
     },
   },

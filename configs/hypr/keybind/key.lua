@@ -72,7 +72,7 @@ bind({
 end)
 
 bind("SUPER + U", function()
-  submap.enter("Util", false)
+  submap.enter("Util")
 end)
 
 hl.define_submap("Util", function()
@@ -98,7 +98,7 @@ hl.define_submap("Util", function()
 end)
 
 bind("SUPER  + Q", function()
-  submap.enter("Mouse Mode", false)
+  submap.enter("Mouse Mode")
 end)
 
 hl.define_submap("Mouse Mode", function()

@@ -4,24 +4,23 @@ local bind = require("util.bind")
 
 M = {}
 
+local MAX_TIMEOUT = 60 * 1000
+
 --- Starts or restarts inactivity timer.
 local stimer = nil
 local function start_timer(timeout)
-  local time = timeout or 2
   if stimer then
     stimer:set_enabled(false)
   end
   stimer = hl.timer(function()
     hl.dispatch(hl.dsp.submap("reset"))
-  end, { timeout = time, type = "oneshot" })
+  end, { timeout = timeout, type = "oneshot" })
 end
 
 --- Enters a submap +  timer + notif
-function M.enter(display_name, use_timer, timeout)
+function M.enter(display_name, timeout)
   hl.dispatch(hl.dsp.submap(display_name))
-  if use_timer and timeout then
-    start_timer(timeout)
-  end
+  start_timer(timeout or MAX_TIMEOUT)
 
   -- keybinds.submap event maybe?
   if zen.is_zen() then

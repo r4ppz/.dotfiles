@@ -62,7 +62,7 @@ bind("SUPER + mouse:273", hl.dsp.window.resize())
 
 -- Window actions submap
 bind("SUPER + W", function()
-  submap.enter("Window", false)
+  submap.enter("Window")
 end)
 
 hl.define_submap("Window", function()
@@ -122,7 +122,7 @@ hl.define_submap("Window", function()
   -- Nested submap
 
   bind({ "SUPER + R", "R" }, function()
-    submap.enter("Resize", false)
+    submap.enter("Resize")
   end)
 
   hl.define_submap("Resize", function()
