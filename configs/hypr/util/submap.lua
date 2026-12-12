@@ -20,7 +20,9 @@ end
 --- Enters a submap +  timer + notif
 function M.enter(display_name, timeout)
   hl.dispatch(hl.dsp.submap(display_name))
-  start_timer(timeout or MAX_TIMEOUT)
+  if timeout ~= false then
+    start_timer(timeout or MAX_TIMEOUT)
+  end
 
   -- keybinds.submap event maybe?
   if zen.is_zen() then

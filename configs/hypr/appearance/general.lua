@@ -15,7 +15,7 @@ hl.config({
     modal_parent_blocking = true,
 
     allow_tearing = true,
-    no_focus_fallback = true,
+    no_focus_fallback = false,
 
     snap = {
       enabled = true,

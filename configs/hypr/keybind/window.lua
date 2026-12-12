@@ -98,24 +98,38 @@ hl.define_submap("Window", function()
   end)
 
   bind({
+    "SUPER + SHIFT + LEFT",
+    "SUPER + SHIFT + H",
+  }, hl.dsp.window.move({ direction = "l" }), { repeating = true })
+  bind({
+    "SUPER + SHIFT + RIGHT",
+    "SUPER + SHIFT + L",
+  }, hl.dsp.window.move({ direction = "r" }), { repeating = true })
+  bind({
+    "SUPER + SHIFT + UP",
+    "SUPER + SHIFT + K",
+  }, hl.dsp.window.move({ direction = "u" }), { repeating = true })
+  bind({
+    "SUPER + SHIFT + DOWN",
+    "SUPER + SHIFT + J",
+  }, hl.dsp.window.move({ direction = "d" }), { repeating = true })
+
+  bind({
     "SHIFT + LEFT",
     "SHIFT + H",
-  }, hl.dsp.window.move({ direction = "l" }), { repeating = true })
-
+  }, submap.exec_once(hl.dsp.window.move({ direction = "l" })), { repeating = true })
   bind({
     "SHIFT + RIGHT",
     "SHIFT + L",
-  }, hl.dsp.window.move({ direction = "r" }), { repeating = true })
-
+  }, submap.exec_once(hl.dsp.window.move({ direction = "r" })), { repeating = true })
   bind({
     "SHIFT + UP",
     "SHIFT + K",
-  }, hl.dsp.window.move({ direction = "u" }), { repeating = true })
-
+  }, submap.exec_once(hl.dsp.window.move({ direction = "u" })), { repeating = true })
   bind({
     "SHIFT + DOWN",
     "SHIFT + J",
-  }, hl.dsp.window.move({ direction = "d" }), { repeating = true })
+  }, submap.exec_once(hl.dsp.window.move({ direction = "d" })), { repeating = true })
 
   bind({ "catchall", "ESCAPE" }, hl.dsp.submap("reset"))
 

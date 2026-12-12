@@ -60,7 +60,6 @@ hl.define_submap("Applications", "reset", function()
   -- layer apps
   bind({ "SUPER + SPACE", "SPACE" }, hl.dsp.exec_cmd(bin.script.launcher))
   bind({ "SUPER + P", "P" }, hl.dsp.exec_cmd(bin.script.powermenu))
-  bind({ "SUPER + L", "L" }, hl.dsp.exec_cmd(bin.app.lockscreen))
 
   -- native apps
   bind({ "SUPER + V", "V" }, hl.dsp.exec_cmd(bin.app.ide))

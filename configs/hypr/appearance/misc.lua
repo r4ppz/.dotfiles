@@ -26,7 +26,7 @@ hl.config({
 
     enable_anr_dialog = true,
 
-    enable_swallow = true,
+    enable_swallow = false,
     swallow_regex = "kitty",
   },
 

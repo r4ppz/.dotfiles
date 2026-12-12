@@ -82,6 +82,7 @@ hl.define_submap("Util", function()
   bind("O", submap.exec_once(hl.dsp.exec_cmd(bin.script.ocr)))
   bind("C", submap.exec_once(hl.dsp.exec_cmd(bin.app.colorpicker)))
   bind("R", submap.exec_once(record.toggle))
+  bind("L", hl.dsp.exec_cmd(bin.app.lockscreen))
 
   bind("E", eyetemp.toggle)
   bind("1", hl.dsp.exec_cmd(bin.script.mediactl .. " mute"))

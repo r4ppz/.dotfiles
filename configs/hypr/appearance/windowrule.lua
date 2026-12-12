@@ -48,7 +48,7 @@ hl.window_rule({
 hl.window_rule({
   name = "random bs in workspace 3",
   match = {
-    initial_class = "(?i).*(obsproject|ONLYOFFICE|obsidian|bottles|authenticator|krita|tlauncher|bitwarden).*",
+    initial_class = "(?i).*(obsproject|ONLYOFFICE|obsidian|bottles|authenticator|krita|tlauncher|bitwarden|virt-manager-wrapped).*",
   },
   workspace = 3,
 })
