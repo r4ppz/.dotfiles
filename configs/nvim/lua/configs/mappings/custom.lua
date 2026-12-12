@@ -160,10 +160,6 @@ map("i", "<M-a>", "<Esc>u", { desc = "Undo" })
 map("n", "u", "<Nop>", { desc = "Disable default undo" })
 map("n", "<C-r>", "<Nop>", { desc = "Disable default redo" })
 
--- Jump by paragraph while selecting
-map("v", { "<S-Up>", "K" }, "{", { desc = "Jump to previous paragraph" })
-map("v", { "<S-Down>", "J" }, "}", { desc = "Jump to next paragraph" })
-
 -- Ctrl+Left/Right word navigation (like any other GUI's)
 map({ "n", "v", "o" }, "<C-Left>", "b", {
   desc = "Move to the beginning of the word",
