@@ -2,8 +2,7 @@
 
 {
   imports = [
-    ./desktop-pkgs.nix
-    ./dev-pkgs.nix
+    ./packages.nix
     ./env.nix
     ./links.nix
     ./lsp.nix

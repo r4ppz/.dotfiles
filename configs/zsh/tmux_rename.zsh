@@ -41,6 +41,7 @@ typeset -gA PROC_MAP=(
   man MAN
   iamb MATX
   clx CLX
+  aerc EMAIL
 )
 
 typeset -gA DIR_MAP=(

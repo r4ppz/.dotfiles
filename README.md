@@ -22,11 +22,12 @@ _This is the result of hundreds of hours in front of my computer._
 ├── flake.nix                Flake entry + mkHost builder
 ├── system/                  NixOS system configuration (system wide)
 │   ├── hosts/               Per-host configs, hardware, & overrides
-│   │   └── r4ppz/           Active host (configuration, hardware, host modules)
+│   │   └── acertop/         Active host (configuration, hardware, host modules)
 │   └── modules/             Shared NixOS modules across hosts
 ├── home/                    Home Manager configuration (user wide)
-│   ├── modules/             Reusable Home Manager modules
-│   └── r4ppz.nix            User Home Manager entry point
+│   └── r4ppz/               User config
+│       ├── home.nix         User Home Manager entry point
+│       └── modules/         Reusable Home Manager modules
 ├── configs/                 Dotfiles, symlinked into ~ (not nixified :/)
 │   ├── zsh/                 .zshrc, prompt, plugins, aliases, etc.
 │   ├── tmux/                .tmux.conf
