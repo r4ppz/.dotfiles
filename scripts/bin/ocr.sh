@@ -88,7 +88,10 @@ if [[ -z $TEXT ]]; then
   exit 1
 fi
 
-printf '%s' "$TEXT" | wl-copy
+printf '%s' "$TEXT" | (
+  exec 200>&-
+  wl-copy
+)
 
 exec 200>&-
 notify-send -h boolean:transient:true \

@@ -145,7 +145,10 @@ fi
 
 # --- capture ---
 if [[ $mode == full ]]; then
-  capture "$filename"
+  if ! capture "$filename"; then
+    notify "Screenshot Failed" "Could not save the screenshot." dialog-error
+    exit 1
+  fi
   exec 200>&-
   handle_result "$filename"
 fi
@@ -158,6 +161,9 @@ region="$(slurp || true)"
 }
 
 sleep 0.2
-capture "$filename" "$region"
+if ! capture "$filename" "$region"; then
+  notify "Screenshot Failed" "Could not save the screenshot." dialog-error
+  exit 1
+fi
 exec 200>&-
 handle_result "$filename" "$region"
