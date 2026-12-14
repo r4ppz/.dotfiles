@@ -1,5 +1,5 @@
 # environment variables
-# see: modules/home/env.nix
+# see: home/r4ppz/modules/env.nix
 
 # History
 export KEYTIMEOUT=1

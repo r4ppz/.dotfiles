@@ -85,13 +85,6 @@
           hostConfig = ./system/hosts/acertop/configuration.nix;
           homeConfig = ./home/r4ppz/home.nix;
         };
-
-        # second-host = mkHost {
-        #   hostname = "second-host";
-        #   username = "other-user";
-        #   hostConfig = ./system/hosts/second-host/configuration.nix;
-        #   homeConfig = ./home/other-user.nix;
-        # };
       };
 
       devShells = forAllSystems (

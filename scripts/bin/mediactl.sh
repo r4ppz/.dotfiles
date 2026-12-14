@@ -10,7 +10,7 @@ set -euo pipefail
 # - Laptop brightness via brightnessctl
 
 # used in:
-# configs/hypr/util/constant.lua
+# configs/hypr/util/bin.lua
 
 # Config
 VOLUME_STEP=5

@@ -21,7 +21,7 @@ if [[ $- == *i* ]]; then
   source ${zsh_plugins}.zsh
 
   # Source Configuration Files
-  # DOTFILES is set in hm (modules/home/env.nix)
+  # DOTFILES is set in hm (home/r4ppz/modules/env.nix)
   local zsh_config_dir="$DOTFILES/configs/zsh/"
 
   if [[ -d "$zsh_config_dir" ]]; then

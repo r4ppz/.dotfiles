@@ -6,7 +6,7 @@ SERVICE="$1"
 # specified Docker Compose service.
 #
 # Used in LazyDocker custom cmd:
-# configs/lazydocker/config.yml:76
+# configs/lazydocker/config.yml:71
 
 while true; do
   docker compose logs -f --no-log-prefix "$SERVICE"

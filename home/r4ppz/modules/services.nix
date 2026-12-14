@@ -41,7 +41,7 @@ in
   };
 
   wayland.windowManager.hyprland = {
-    enable = false; # see modules/home/links.nix:17
+    enable = false; # see home/r4ppz/modules/links.nix:17
     systemd.enable = true;
   };
 

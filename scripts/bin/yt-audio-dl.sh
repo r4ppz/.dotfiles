@@ -5,7 +5,7 @@ set -euo pipefail
 # Prefer native Opus streams (no conversion).
 # Fallback to the best available audio (e.g., AAC),
 # then convert to a opus format (for consistency).
-# See: configs/zsh/alias.zsh:35
+# See: configs/zsh/alias.zsh:34
 
 OUTPUT_TEMPLATE='%(artist,uploader)s - %(title)s.opus'
 

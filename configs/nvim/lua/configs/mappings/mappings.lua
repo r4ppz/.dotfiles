@@ -73,6 +73,6 @@ require("configs.mappings.bufwin")
 -- I mostly use vim bindingss, emacs on insert mode and sometimes arrowkeys just for the convenience
 -- I try to not remove the default mappings as much as possible for compatibility.
 --
--- System-wide rebinds (see: nixos/configuration.nix:303)
+-- System-wide rebinds (see: system/hosts/acertop/modules/services.nix:37)
 -- CapsLock = Esc
 -- Ctrl+M = Enter

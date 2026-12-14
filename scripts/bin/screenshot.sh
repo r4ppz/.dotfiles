@@ -4,7 +4,7 @@ set -euo pipefail
 # Screenshot tool
 #
 # used in:
-# configs/hypr/util/constant.lua
+# configs/hypr/util/bin.lua
 
 LOCKFILE="/tmp/screenshot.lock"
 readonly LOCKFILE

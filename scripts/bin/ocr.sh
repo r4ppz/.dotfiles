@@ -4,7 +4,7 @@ set -euo pipefail
 # Captures a screen region, processes the
 # image, and extracts text using OCR.
 
-# used in: configs/hypr/util/constant.lua
+# used in: configs/hypr/util/bin.lua
 
 LOCKFILE="/tmp/screenshot_ocr.lock"
 TMPIMG=""

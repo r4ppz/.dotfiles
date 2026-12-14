@@ -4,8 +4,8 @@ set -euo pipefail
 # Initializes/attaches to a tmux
 # session with a predefined first window.
 #
-# Used in zsh auto attach:
-# configs/zsh/.zshrc:46
+# Used in zsh via alias t:
+# configs/zsh/alias.zsh:32
 
 SESSION="${1:-main}"
 FIRST_WINDOW_NAME="CMD"
