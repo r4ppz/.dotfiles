@@ -31,12 +31,9 @@ in
     "yazi".source = config.lib.file.mkOutOfStoreSymlink "${configDir}/yazi";
     "kitty".source = config.lib.file.mkOutOfStoreSymlink "${configDir}/kitty";
 
-    "gdu".source = config.lib.file.mkOutOfStoreSymlink "${configDir}/gdu";
-
     "bookokrat".source = config.lib.file.mkOutOfStoreSymlink "${configDir}/bookokrat";
 
     "opencode".source = config.lib.file.mkOutOfStoreSymlink "${configDir}/opencode";
-
     "pi".source = config.lib.file.mkOutOfStoreSymlink "${configDir}/pi";
   };
 }

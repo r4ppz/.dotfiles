@@ -40,11 +40,6 @@ in
     Install.WantedBy = [ "hyprland-session.target" ];
   };
 
-  wayland.windowManager.hyprland = {
-    enable = false; # see home/r4ppz/modules/links.nix:17
-    systemd.enable = true;
-  };
-
   systemd.user.services = {
     blueman-applet = {
       Unit.PartOf = [ "hyprland-session.target" ];

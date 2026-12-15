@@ -27,7 +27,7 @@
     # Browsers
     helium
     firefox
-    vivaldi
+    tor-browser
 
     # GUI apps
     vscode
@@ -57,7 +57,7 @@
     bluetui
     cliamp
     cloudflare-speed-cli
-    gdu
+    dua
     witr
     lazydocker
     # Media
@@ -88,7 +88,6 @@
     rsync
     tlrc
     yt-dlp
-    dua
     glow
     bat
     ast-grep
@@ -111,6 +110,7 @@
     nvd
     nix-tree
     pkg-config
+    nix-inspect
 
     # from cybertime(useful ones)
     file
